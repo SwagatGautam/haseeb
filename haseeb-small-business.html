@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Haseeb. AI Accounting for Small Business</title>
+<meta name="description" content="Tell Aminah what happened today. She records it, categorizes it, and keeps your books clean. Built for Kuwait." />
+
+<!-- MOCK PRICING: committee v2 recommendations, not locked -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0B0F14;
+    --bg-elev: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.06);
+    --border-2: rgba(255,255,255,0.10);
+    --text-1: #E8E4DF;
+    --text-2: rgba(232,228,223,0.55);
+    --text-3: rgba(232,228,223,0.25);
+    --teal: #00A684;
+    --teal-bright: #00C48C;
+    --teal-glow: rgba(0,196,140,0.15);
+    --teal-soft: rgba(0,196,140,0.08);
+    --red: #FD361C;
+    --amber: #D4A84B;
+    --green: #00C48C;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-arabic: 'Noto Sans Arabic', sans-serif;
+    --max-w: 1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text-1);font-family:var(--font-sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+  ::selection{background:var(--teal);color:#0B0F14}
+  a{color:inherit;text-decoration:none}
+  .container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+
+  h1,h2,h3{margin:0;font-family:var(--font-sans);letter-spacing:-0.025em}
+  h1{font-size:clamp(44px,6.5vw,80px);font-weight:700;line-height:1.05}
+  h2{font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1}
+  p{margin:0;color:var(--text-2);font-size:18px;line-height:1.65}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;font-family:var(--font-sans);font-weight:500;font-size:14.5px;cursor:pointer;transition:transform 120ms,background 120ms;border:1px solid transparent;white-space:nowrap}
+  .btn-primary{background:var(--teal);color:#0B0F14;box-shadow:0 1px 2px rgba(0,0,0,0.3),0 6px 22px rgba(0,196,140,0.22)}
+  .btn-primary:hover{background:var(--teal-bright);transform:translateY(-1px)}
+  .btn-outline{background:transparent;border-color:var(--border-2);color:var(--text-1)}
+  .btn-outline:hover{border-color:var(--teal);color:var(--teal-bright)}
+  .btn-large{padding:15px 26px;font-size:15.5px}
+
+  /* Orbs */
+  .orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.5;will-change:transform}
+  .orb-1{width:600px;height:600px;top:-200px;right:-100px;background:radial-gradient(circle,rgba(0,220,170,0.18),transparent 70%);animation:od1 26s ease-in-out infinite}
+  .orb-2{width:450px;height:450px;top:400px;left:-150px;background:radial-gradient(circle,rgba(160,100,255,0.12),transparent 70%);animation:od2 30s ease-in-out infinite}
+  @keyframes od1{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,80px)}}
+  @keyframes od2{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-50px)}}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:50;transition:background 240ms,border-color 240ms;background:transparent;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(11,15,20,0.6);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:32px}
+  .brand{font-weight:700;font-size:20px;letter-spacing:-0.015em}
+  .nav-right{display:flex;align-items:center;gap:26px}
+  .nav-right a{color:var(--text-2);font-size:13.5px;font-weight:500;transition:color 120ms}
+  .nav-right a:hover{color:var(--text-1)}
+
+  /* Hero */
+  section{padding:60px 0;position:relative;z-index:1}
+  .hero{padding:60px 0 40px;text-align:center}
+  .hero h1{max-width:900px;margin:0 auto}
+  .hero .accent{color:var(--teal-bright)}
+  .hero .subhead{margin:20px auto 0;max-width:560px;font-size:19px}
+  .hero-cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-trust{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-3)}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .hero-trust span+span::before{content:'·';color:var(--text-3);margin-inline-end:16px}
+
+  /* Aminah conversation demo */
+  .convo-section{padding:40px 0 60px}
+  .convo-frame{max-width:900px;margin:0 auto;background:rgba(255,255,255,0.018);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.35)}
+  .convo-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--border);font-size:12.5px}
+  .convo-bar .left{display:flex;align-items:center;gap:10px;color:var(--text-2)}
+  .convo-bar .left strong{color:var(--text-1);font-size:14px}
+  .convo-bar .right{display:flex;align-items:center;gap:12px}
+  .convo-bar .dot{width:5px;height:5px;border-radius:50%;background:var(--teal-bright);animation:statusPulse 2s infinite ease-in-out}
+  @keyframes statusPulse{0%,100%{opacity:0.6}50%{opacity:1}}
+  .convo-bar .pill{padding:3px 10px;border-radius:999px;font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;border:1px solid var(--border-2);color:var(--text-2);display:inline-flex;align-items:center;gap:5px}
+
+  .convo-body{min-height:420px;padding:24px 28px;display:flex;flex-direction:column;gap:14px;position:relative}
+  .cmsg{max-width:75%;padding:14px 18px;border-radius:14px;font-size:15px;line-height:1.55;opacity:0;transform:translateY(8px);transition:opacity 0.4s,transform 0.4s}
+  .cmsg.show{opacity:1;transform:none}
+  .cmsg.user{align-self:flex-end;background:var(--bg-elev);border:1px solid var(--border);color:var(--text-1);border-bottom-right-radius:6px}
+  .cmsg.aminah{align-self:flex-start;background:var(--teal-soft);border:1px solid rgba(0,196,140,0.18);color:var(--text-1);border-bottom-left-radius:6px}
+  .cmsg .mono{font-family:var(--font-mono);color:var(--teal-bright);font-weight:500}
+  .je-inline{width:85%;align-self:flex-start;background:var(--bg-elev);border:1px solid var(--border-2);border-radius:12px;padding:14px 18px;font-family:var(--font-mono);font-size:13px;opacity:0;transform:translateY(8px);transition:opacity 0.4s,transform 0.4s}
+  .je-inline.show{opacity:1;transform:none}
+  .je-inline .je-hd{display:flex;justify-content:space-between;color:var(--text-2);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
+  .je-inline .ok{color:var(--teal-bright)}
+  .je-inline .row{display:flex;justify-content:space-between;padding:3px 0;color:var(--text-1)}
+
+  .convo-pills{display:flex;flex-wrap:wrap;gap:8px;padding:0 28px 14px}
+  .cpill{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;background:transparent;border:1px solid var(--border-2);color:var(--text-2);cursor:default;display:inline-flex;align-items:center;gap:6px;transition:border-color 0.2s,color 0.2s}
+  .cpill .d{width:4px;height:4px;border-radius:50%;background:var(--teal-bright)}
+  .cpill:hover{border-color:var(--teal);color:var(--text-1)}
+
+  .convo-input{display:flex;align-items:center;gap:12px;padding:12px 22px;border-top:1px solid var(--border);background:rgba(255,255,255,0.01)}
+  .convo-input .fake-input{flex:1;padding:10px 16px;border-radius:10px;background:var(--bg-elev);border:1px solid var(--border);color:var(--text-3);font-size:14px;font-family:var(--font-sans)}
+  .convo-input .send{width:36px;height:36px;border-radius:8px;background:var(--teal);border:none;color:#0B0F14;cursor:pointer;display:grid;place-items:center;font-size:16px}
+
+  /* Dashboard preview */
+  .dash-section{padding:40px 0 60px}
+  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+  .dash-card{background:rgba(255,255,255,0.018);border:1px solid var(--border);border-radius:14px;padding:22px 24px;opacity:0;transform:translateY(16px);transition:opacity 0.5s,transform 0.5s}
+  .dash-card.visible{opacity:1;transform:none}
+  .dash-card .card-label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .dash-card .card-label .aminah-tag{color:var(--teal-bright);font-weight:500;margin-left:auto}
+  .dash-card .big-num{font-family:var(--font-mono);font-size:32px;font-weight:500;letter-spacing:-0.02em;margin-bottom:6px}
+  .dash-card .sub{color:var(--text-2);font-size:14px}
+  .dash-card .sub .up{color:var(--teal-bright)}
+  .dash-card .sub .down{color:var(--red)}
+  .dash-card .insight{margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--teal-soft);border:1px solid rgba(0,196,140,0.12);font-size:13px;color:var(--text-1);line-height:1.5}
+  .dash-card .insight strong{color:var(--teal-bright)}
+  .tx-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .tx-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .tx-item:last-child{border-bottom:none}
+  .tx-item .name{color:var(--text-1)}
+  .tx-item .time{font-family:var(--font-mono);font-size:11px;color:var(--text-3)}
+  .tx-item .amt{font-family:var(--font-mono);font-weight:500}
+  .tx-item .amt.pos{color:var(--teal-bright)}
+  .tx-item .amt.neg{color:var(--red)}
+
+  /* Context headers */
+  .section-intro{text-align:center;margin-bottom:32px}
+  .section-intro h2{margin-bottom:12px}
+  .section-intro p{max-width:520px;margin:0 auto;font-size:17px}
+
+  /* Pricing */
+  .pricing-section{padding:60px 0 80px}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:960px;margin:0 auto}
+  .price-card{background:rgba(255,255,255,0.018);border:1px solid var(--border);border-radius:14px;padding:28px 24px;display:flex;flex-direction:column}
+  .price-card.featured{border-color:rgba(0,196,140,0.3);box-shadow:0 0 32px rgba(0,196,140,0.06)}
+  .price-card .tier-name{font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-2);margin-bottom:16px}
+  .price-card.featured .tier-name{color:var(--teal-bright)}
+  .price-card .price{font-family:var(--font-mono);font-size:40px;font-weight:500;margin-bottom:4px;letter-spacing:-0.02em}
+  .price-card .price .currency{font-size:16px;color:var(--text-2);font-weight:400;margin-left:4px}
+  .price-card .price .period{font-size:14px;color:var(--text-3);font-weight:400}
+  .price-card .tagline{color:var(--text-2);font-size:14px;margin-bottom:20px;font-style:italic}
+  .price-card .features{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-direction:column;gap:10px}
+  .price-card .features li{font-size:14px;color:var(--text-2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+  .price-card .features li::before{content:'\2713';color:var(--teal-bright);font-weight:600;flex-shrink:0;margin-top:1px}
+  .price-card .cta{margin-top:auto}
+  .price-card .annual{font-family:var(--font-mono);font-size:11px;color:var(--text-3);margin-top:10px;text-align:center}
+
+  /* Trust */
+  .trust{padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .trust-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;color:var(--text-2);font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase}
+  .trust-row span{display:inline-flex;align-items:center;gap:8px}
+  .trust-row span::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal-bright)}
+
+  /* Final CTA */
+  .final{text-align:center;background:rgba(255,255,255,0.025);border-top:1px solid var(--border);padding:80px 0;position:relative;overflow:hidden}
+  .final::before{content:'';position:absolute;width:700px;height:500px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,var(--teal-glow),transparent 60%);pointer-events:none}
+  .final .container{position:relative;z-index:1}
+  .final h2{max-width:600px;margin:0 auto}
+  .final p{margin:16px auto 0;max-width:440px}
+  .final-cta{margin-top:28px}
+  .final .email{display:block;margin-top:16px;color:var(--text-3);font-family:var(--font-mono);font-size:13px}
+  .final .email a{color:var(--text-2);border-bottom:1px dashed var(--border-2)}
+
+  footer{padding:28px 0}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--text-3);font-family:var(--font-mono);font-size:11.5px}
+  .footer-inner a{color:var(--text-3)}
+  .footer-inner a:hover{color:var(--text-1)}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){.orb{animation:none}*,*::before,*::after{transition-duration:0.001ms!important;animation-duration:0.001ms!important;animation-iteration-count:1!important}}
+  @media(max-width:800px){.pricing-grid{grid-template-columns:1fr}.dash-grid{grid-template-columns:1fr}.nav-right a:not(.btn){display:none}}
+  @media(max-width:640px){.container{padding:0 20px}h1{font-size:38px}h2{font-size:28px}.convo-body{min-height:320px;padding:16px}.footer-inner{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">HASEEB.</a>
+    <div class="nav-right">
+      <a href="haseeb-small-business.html" style="color:var(--text-1)">Small Business</a>
+      <a href="haseeb-corporate.html">Corporate</a>
+      <a href="#book" class="btn btn-primary">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container">
+    <h1 class="reveal">Tell Aminah what happened today.<br><span class="accent">She keeps your books clean.</span></h1>
+    <p class="subhead reveal" style="transition-delay:150ms">No forms. No menus. Tell Aminah what happened and she posts the journal entry. You confirm at the wall. Audit ready from day one.</p>
+    <div class="hero-cta reveal" style="transition-delay:280ms">
+      <a href="#book" class="btn btn-primary btn-large">Book a Demo</a>
+      <a href="#convo" class="btn btn-outline btn-large">See Aminah Work</a>
+    </div>
+    <div class="hero-trust reveal" style="transition-delay:380ms">
+      <span>AI native</span>
+      <span>Audit ready by default</span>
+      <span>Arabic + English</span>
+    </div>
+  </div>
+</section>
+
+<!-- AMINAH CONVERSATION DEMO -->
+<section class="convo-section" id="convo">
+  <div class="container">
+    <div class="section-intro reveal">
+      <h2>Your AI accountant is a conversation.</h2>
+      <p>No menus. No forms. Tell Aminah what happened and she drafts the entry, categorizes it, and lines it up for posting. You review and approve.</p>
+    </div>
+
+    <div class="convo-frame reveal" style="transition-delay:150ms">
+      <div class="convo-bar">
+        <div class="left">
+          <span class="dot"></span>
+          <strong>AMINAH</strong>
+          <span style="color:var(--teal-bright);font-family:var(--font-mono);font-size:11px">Ready to help</span>
+        </div>
+        <div class="right">
+          <span class="pill"><span class="dot"></span> Online</span>
+        </div>
+      </div>
+
+      <div class="convo-body" id="convoBody">
+        <!-- Messages injected by JS -->
+      </div>
+
+      <div class="convo-pills">
+        <span class="cpill"><span class="d"></span> Record expense</span>
+        <span class="cpill"><span class="d"></span> Record income</span>
+        <span class="cpill"><span class="d"></span> Scan receipt</span>
+        <span class="cpill"><span class="d"></span> How am I doing?</span>
+        <span class="cpill"><span class="d"></span> Can I afford this?</span>
+      </div>
+
+      <div class="convo-input">
+        <div class="fake-input">Talk to Aminah...</div>
+        <button class="send">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section class="dash-section">
+  <div class="container">
+    <div class="section-intro reveal">
+      <h2>Continuous accounting. Not periodic.</h2>
+      <p>Your numbers update as transactions happen. Aminah explains what changed and flags what needs your attention.</p>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card" data-dash>
+        <div class="card-label">Revenue <span class="aminah-tag">AMINAH</span></div>
+        <div class="big-num" data-counter="12450">12,450<span style="font-size:16px;color:var(--text-2)">.000</span></div>
+        <div class="sub">KWD this month <span class="up">▲ 8% vs last month</span></div>
+        <div class="insight">Revenue up <strong>8%</strong> from last month. Margins stable. Keep watch on rising supply costs.</div>
+      </div>
+      <div class="dash-card" data-dash>
+        <div class="card-label">Recent transactions</div>
+        <div class="tx-list">
+          <div class="tx-item"><span class="name">Talabat income</span><span class="time">Today</span><span class="amt pos">+245.000</span></div>
+          <div class="tx-item"><span class="name">Office supplies</span><span class="time">Today</span><span class="amt neg">-42.500</span></div>
+          <div class="tx-item"><span class="name">Tap payment</span><span class="time">Yesterday</span><span class="amt pos">+890.000</span></div>
+          <div class="tx-item"><span class="name">Zain bill</span><span class="time">Yesterday</span><span class="amt neg">-18.000</span></div>
+          <div class="tx-item"><span class="name">Deliveroo payout</span><span class="time">Mar 27</span><span class="amt pos">+1,240.000</span></div>
+        </div>
+      </div>
+      <div class="dash-card" data-dash>
+        <div class="card-label">Financial health</div>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:10px">
+          <div style="width:56px;height:56px;border-radius:50%;border:3px solid var(--teal-bright);display:grid;place-items:center;font-family:var(--font-mono);font-size:20px;font-weight:600;color:var(--teal-bright)">75%</div>
+          <div><div style="font-size:14px;color:var(--text-1)">Good standing</div><div style="font-size:13px;color:var(--text-2)">Cash reserves healthy. 2 items need attention.</div></div>
+        </div>
+      </div>
+      <div class="dash-card" data-dash>
+        <div class="card-label">Aminah's notes <span class="aminah-tag">AMINAH</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+          <div style="color:var(--amber)">2 overdue invoices · 1,200 KWD</div>
+          <div style="color:var(--text-1)">Rent due in <strong>3 days</strong></div>
+          <div style="color:var(--text-2)">Expenses <span style="color:var(--teal-bright)">+12%</span> vs last month</div>
+          <div style="color:var(--text-2);margin-top:6px;padding-top:8px;border-top:1px solid var(--border);font-size:13px">PIFSS payment due end of month. Estimated: <span style="font-family:var(--font-mono);color:var(--text-1)">387.500 KWD</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- pricing removed: SMB is demo-first -->
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-row">
+      <span>IFRS aligned</span>
+      <span>SHA256 audit chain</span>
+      <span>XBRL / iXBRL included</span>
+      <span>Bilingual EN / AR</span>
+      <span>Built in Kuwait</span>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="book">
+  <div class="container reveal">
+    <h2>From shoebox to audit ready.</h2>
+    <p>Book a 20-minute demo. We’ll show you Aminah working on a real Kuwaiti business.</p>
+    <div class="final-cta">
+      <a href="mailto:hello@haseeb.com?subject=Haseeb%20Small%20Business%20Demo" class="btn btn-primary btn-large">Book a Demo</a>
+    </div>
+    <span class="email">or email <a href="mailto:hello@haseeb.com">hello@haseeb.com</a></span>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div><a href="index.html" class="brand" style="font-size:13.5px">HASEEB.</a></div>
+    <div>Aljasem Financial Technology · Kuwait</div>
+    <div><a href="#">Privacy</a> · <a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<script>
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Sticky nav
+(function(){
+  var nav=document.getElementById('nav');
+  if(!nav) return;
+  function c(){nav.classList.toggle('scrolled',window.scrollY>50)}
+  c(); window.addEventListener('scroll',c,{passive:true});
+})();
+
+// Reveal on scroll
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});return}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:0.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+// Dashboard cards reveal
+(function(){
+  var cards=document.querySelectorAll('[data-dash]');
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:0.15});
+  cards.forEach(function(c,i){c.style.transitionDelay=(i*120)+'ms';io.observe(c)});
+})();
+
+// Aminah conversation animation
+if(!reducedMotion){
+  var convos = [
+    [
+      {type:'user', text:'I paid 28 dinars for fuel at KNPC today'},
+      {type:'aminah', text:'Got it. I\'ll record that as a fuel expense from your KIB checking account.'},
+      {type:'je', dr:'Fuel & vehicles (5310)', cr:'KIB Checking (1120)', amt:'28.000'}
+    ],
+    [
+      {type:'user', text:'Received 2,400 from a client for consulting'},
+      {type:'aminah', text:'Recorded. Consulting revenue, deposited to KIB Operating. I also cleared the matching invoice from March.'},
+      {type:'je', dr:'KIB Operating (1120)', cr:'Consulting revenue (4100)', amt:'2,400.000'}
+    ],
+    [
+      {type:'user', text:'How am I doing this month?'},
+      {type:'aminah', text:'Revenue is <span class="mono">12,450.000 KWD</span>, up 8% from last month. Expenses at <span class="mono">8,219.000 KWD</span>. Net income <span class="mono">4,230.000 KWD</span>. You have 2 overdue invoices totalling <span class="mono">1,200.000 KWD</span>. PIFSS contribution of <span class="mono">387.500 KWD</span> is due end of month.'}
+    ],
+    [
+      {type:'user', text:'Sultan Center receipt, office supplies, 42.500'},
+      {type:'aminah', text:'Recorded. Office supplies from Sultan Center Salmiya. I\'ve seen 3 purchases from this merchant, so I auto categorized it.'},
+      {type:'je', dr:'Office supplies (5400)', cr:'KIB Checking (1120)', amt:'42.500'}
+    ]
+  ];
+
+  var cIdx=0;
+  function runConvo(){
+    var body=document.getElementById('convoBody');
+    if(!body) return;
+    body.innerHTML='';
+    var seq=convos[cIdx];
+    var delay=0;
+
+    seq.forEach(function(msg,i){
+      delay += (i===0?300:1200);
+      (function(m,d){
+        setTimeout(function(){
+          if(m.type==='user'){
+            var el=document.createElement('div');
+            el.className='cmsg user';
+            el.textContent=m.text;
+            body.appendChild(el);
+            setTimeout(function(){el.classList.add('show')},40);
+          } else if(m.type==='aminah'){
+            var el=document.createElement('div');
+            el.className='cmsg aminah';
+            el.innerHTML=m.text;
+            body.appendChild(el);
+            setTimeout(function(){el.classList.add('show')},40);
+          } else if(m.type==='je'){
+            var el=document.createElement('div');
+            el.className='je-inline';
+            el.innerHTML='<div class="je-hd"><span>JOURNAL ENTRY · DRAFT</span><span class="ok">BALANCED ✓</span></div><div class="row"><span>Dr · '+m.dr+'</span><span>'+m.amt+'</span></div><div class="row"><span>Cr · '+m.cr+'</span><span>'+m.amt+'</span></div>';
+            body.appendChild(el);
+            setTimeout(function(){el.classList.add('show')},40);
+          }
+        },d);
+      })(msg,delay);
+    });
+
+    setTimeout(function(){
+      cIdx=(cIdx+1)%convos.length;
+      runConvo();
+    }, delay+4000);
+  }
+
+  // Start when section is visible
+  var convoObs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){runConvo();convoObs.unobserve(e.target)}
+    });
+  },{threshold:0.2});
+  var convoEl=document.getElementById('convoBody');
+  if(convoEl) convoObs.observe(convoEl);
+}
+</script>
+</body>
+</html>

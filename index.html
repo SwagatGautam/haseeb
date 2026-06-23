@@ -1,0 +1,2114 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Haseeb. Kuwait’s AI native accountant</title>
+<meta name="description" content="Kuwait’s AI native accountant. Built for the Gulf. Haseeb understands your merchants, categories, patterns, and local workflows, and gets smarter every day." />
+
+<!--
+  v6 · three fixes on top of v5: (1) tenant renamed to a deliberately
+  generic placeholder, "The Company W.L.L. / الشركة ذ.م.م", to avoid
+  any possibility of brushing against a real registered Kuwaiti
+  company; (2) section spacing collapsed (section padding 140→60px,
+  moments gap 160→80px; each context-line + product-card paired into
+  a .moment-block so the context line sits 24px above its UI rather
+  than inheriting the inter-section gap · no more 300+px empty
+  bands); (3) animation JS replaced wholesale with the dispatch-
+  provided code · KPI rAF ticker every 8s, Aminah HTML-aware word-
+  by-word typing with pulsing dots, programmatically-built 3-beat
+  Learning loop, Reconciliation SVG path-length stroke-dashoffset
+  line draw, Audit staggered slide-in + count-up to 14, status-dot
+  + orb-drift CSS keyframes, live audit timestamp tick.
+
+  Carries forward from v5: dark #0B0F14, hero copy ("AI-powered
+  accounting / that learns your business."), Aminah copy ("Our AI"),
+  Kuwait localization (KIB/NBK, KNPC/Sultan/Zain/Alghanim/KGL/Jarir/
+  Talabat/MOC&I/PIFSS/EOSI/KFAS/NLST/Zakat), KWD 3dp, DD MMM YYYY
+  KWT, single Book a Demo CTA, no pricing, IFRS aligned,
+  prefers-reduced-motion respected.
+
+  MOCK PRICING: this page does not show pricing numbers.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:           #0B0F14;
+    --bg-elev:      rgba(255, 255, 255, 0.04);
+    --bg-elev-2:    rgba(255, 255, 255, 0.02);
+    --border:       rgba(255, 255, 255, 0.06);
+    --border-2:     rgba(255, 255, 255, 0.10);
+
+    --text-1:       #E8E4DF;
+    --text-2:       rgba(232, 228, 223, 0.55);
+    --text-3:       rgba(232, 228, 223, 0.25);
+
+    --teal:         #00A684;
+    --teal-bright:  #00C48C;
+    --teal-glow:    rgba(0, 196, 140, 0.15);
+    --teal-soft:    rgba(0, 196, 140, 0.08);
+
+    --red:          #FD361C;
+    --red-soft:     rgba(253, 54, 28, 0.10);
+    --amber:        #D4A84B;
+    --amber-soft:   rgba(212, 168, 75, 0.12);
+    --purple:       #7C3AED;
+    --purple-soft:  rgba(124, 58, 237, 0.12);
+
+    --font-sans:    'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono:    'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-arabic:  'Noto Sans Arabic', system-ui, sans-serif;
+
+    --max-w:        1240px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    position: relative;
+  }
+  ::selection { background: var(--teal); color: #0B0F14; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  /* ─────────── Type ─────────── */
+  h1, h2, h3 { margin: 0; font-family: var(--font-sans); letter-spacing: -0.025em; }
+  h1 {
+    font-size: clamp(48px, 7.4vw, 88px);
+    font-weight: 700;
+    line-height: 1.02;
+  }
+  h2 {
+    font-size: clamp(36px, 4.4vw, 56px);
+    font-weight: 700;
+    line-height: 1.08;
+  }
+  h3 { font-size: 18px; font-weight: 600; line-height: 1.4; }
+  p  { margin: 0; color: var(--text-2); font-size: 18px; line-height: 1.65; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--teal-bright);
+    margin: 0 0 24px;
+  }
+  .accent { color: var(--teal-bright); }
+  .ar { font-family: var(--font-arabic); }
+
+  /* ─────────── CTA ─────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 14.5px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: #0B0F14;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 22px rgba(0, 196, 140, 0.22);
+  }
+  .btn-primary:hover {
+    background: var(--teal-bright);
+    transform: translateY(-1px);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px rgba(0, 196, 140, 0.32);
+  }
+  .btn-large { padding: 15px 26px; font-size: 15.5px; }
+
+  /* ─────────── Animated background orbs ─────────── */
+  .orbs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    will-change: transform, opacity;
+  }
+  .orb-1 {
+    width: 720px; height: 720px;
+    top: -240px; left: -180px;
+    background: radial-gradient(circle, rgba(0, 220, 170, 0.20), transparent 70%);
+    animation: orbDrift1 28s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 560px; height: 560px;
+    top: 120px; right: -200px;
+    background: radial-gradient(circle, rgba(160, 100, 255, 0.16), transparent 70%);
+    animation: orbDrift2 32s ease-in-out infinite;
+  }
+  .orb-3 {
+    width: 480px; height: 480px;
+    top: 720px; left: 30%;
+    background: radial-gradient(circle, rgba(0, 220, 170, 0.10), transparent 70%);
+    animation: orbDrift3 36s ease-in-out infinite;
+  }
+  @keyframes orbDrift1 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    50%     { transform: translate(80px, 60px) scale(1.05); }
+  }
+  @keyframes orbDrift2 {
+    0%,100% { transform: translate(0, 0) scale(1); }
+    50%     { transform: translate(-60px, 100px) scale(0.95); }
+  }
+  @keyframes orbDrift3 {
+    0%,100% { transform: translate(0, 0) scale(1); opacity: 0.10; }
+    50%     { transform: translate(-100px, -40px) scale(1.10); opacity: 0.18; }
+  }
+
+  /* ─────────── Nav ─────────── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background 240ms ease, border-color 240ms ease, backdrop-filter 240ms ease;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(11, 15, 20, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom-color: var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    gap: 32px;
+  }
+  .brand {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    color: var(--text-1);
+  }
+  .nav-right { display: flex; align-items: center; gap: 26px; }
+  .nav-right a {
+    color: var(--text-2);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: color 120ms ease;
+  }
+  .nav-right a:hover { color: var(--text-1); }
+
+  /* ─────────── Section base ─────────── */
+  /* v6: padding collapsed from 140 → 60. Inter-section gap is now
+     ~120px (60 bottom + 60 top), within the 140px max from dispatch. */
+  section { padding: 64px 0; position: relative; z-index: 1; }
+  section.tight { padding: 60px 0; }
+
+  /* ─────────── Hero ─────────── */
+  .hero { padding: 60px 0 80px; text-align: center; overflow: visible; }
+  .hero h1 { max-width: 980px; margin: 0 auto; }
+  .hero h1 .line2 { color: var(--teal-bright); display: block; }
+  .hero p.subhead {
+    margin: 24px auto 0;
+    max-width: 600px;
+    font-size: 19px;
+    color: var(--text-2);
+  }
+  .hero-cta { margin-top: 32px; }
+  .hero-trust {
+    margin-top: 22px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .hero-trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-trust span + span::before {
+    content: '·';
+    color: var(--text-3);
+    margin-inline-end: 18px;
+  }
+
+  .hero-dash {
+    margin: 80px auto 0;
+    max-width: 1080px;
+    position: relative;
+  }
+  .hero-dash::before {
+    content: '';
+    position: absolute;
+    inset: -40px 0 60px 0;
+    background: radial-gradient(ellipse at center top, var(--teal-glow) 0%, transparent 60%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* ─────────── Reconstructed dashboard ─────────── */
+  .product-frame {
+    background: rgba(255, 255, 255, 0.018);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.20), 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .product-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12.5px;
+  }
+  .product-bar .left  { display: flex; align-items: center; gap: 12px; color: var(--text-2); }
+  .product-bar .right { display: flex; align-items: center; gap: 14px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    border: 1px solid var(--border-2);
+  }
+  .pill .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal-bright);
+    box-shadow: 0 0 0 3px var(--teal-soft);
+  }
+  /* Continuous pulse on dots that carry data-status-dot · see
+     [data-status-dot] block below for the keyframes. */
+  .pill .dot.purple-dot {
+    animation-delay: 0.6s;
+  }
+  .pill.audit { color: var(--text-2); }
+  .pill.audit .num { color: var(--teal-bright); font-weight: 500; }
+  .pill.aminah {
+    background: var(--teal-bright);
+    color: #0B0F14;
+    border-color: transparent;
+    font-weight: 600;
+  }
+  .product-headline {
+    padding: 24px 22px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .product-headline .co {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+  }
+  .product-headline .meta {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+
+  /* KPI row */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi {
+    padding: 22px 22px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .kpi:last-child { border-right: none; }
+  .kpi .num {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-1);
+  }
+  .kpi .num.neg { color: var(--red); }
+
+  /* ── Slot-text roll mechanism ── */
+  .roll { display: inline-flex; vertical-align: bottom; line-height: 1; }
+  .roll .rcol { display: inline-block; overflow: hidden; height: 1em; line-height: 1; }
+  .roll .rtrack { display: flex; flex-direction: column; transition: transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .roll .rtrack > span { height: 1em; line-height: 1; display: block; text-align: center; }
+  /* bilingual labels need clip + smooth transform */
+  [data-bilingual] { display: inline-block; overflow: hidden; will-change: transform; }
+
+  .kpi .label {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  .kpi .delta {
+    margin-top: 8px;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--teal-bright);
+  }
+  .kpi .delta.down { color: var(--red); }
+  .kpi .delta.muted { color: var(--text-2); }
+  .kpi .delta svg { width: 9px; height: 9px; }
+
+  /* Attention row */
+  .attn-row {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+  }
+  .attn-row .badge {
+    display: grid; place-items: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .attn-row .text { color: var(--text-1); flex: 1; }
+  .attn-row .arrow { color: var(--text-3); }
+
+  /* Taskbox preview */
+  .taskbox {
+    padding: 14px 22px 22px;
+  }
+  .taskbox .head {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  .taskbox .head .count {
+    color: var(--teal-bright);
+    font-weight: 500;
+  }
+  .task {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .task:last-child { border-bottom: none; }
+  .task .ow {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--purple-soft);
+    color: var(--purple);
+    display: grid; place-items: center;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+  .task .role {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    color: var(--text-2);
+  }
+  .task .tag {
+    display: inline-flex;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-2);
+  }
+  .task .body {
+    flex: 1;
+    color: var(--text-1);
+    font-size: 14px;
+  }
+  .task .when {
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  /* ─────────── Aminah section ─────────── */
+  .aminah-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 80px;
+    align-items: center;
+  }
+  .aminah-text h2 .line2 { display: block; color: var(--text-2); }
+  .aminah-text p { margin-top: 24px; max-width: 460px; }
+  .aminah-text p + p { margin-top: 14px; }
+  .aminah-text .small { font-size: 14.5px; color: var(--text-3); }
+
+  .aminah-panel {
+    background: rgba(255, 255, 255, 0.018);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.20), 0 18px 50px rgba(0,0,0,0.30);
+    position: relative;
+  }
+  .aminah-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .aminah-panel-head .title {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 14px;
+  }
+  .aminah-panel-head .title .star { color: var(--teal-bright); }
+  .aminah-panel-head .title .ready {
+    color: var(--teal-bright);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .aminah-panel-head .new {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-2);
+    letter-spacing: 0.06em;
+  }
+  .aminah-stream {
+    padding: 22px 20px;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .msg {
+    max-width: 82%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--text-1);
+    border-bottom-right-radius: 6px;
+  }
+  .msg.aminah {
+    align-self: flex-start;
+    background: var(--teal-soft);
+    border: 1px solid rgba(0, 196, 140, 0.20);
+    color: var(--text-1);
+    border-bottom-left-radius: 6px;
+  }
+  .msg .mono { font-family: var(--font-mono); color: var(--teal-bright); font-weight: 500; }
+  .typing {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(0, 196, 140, 0.20);
+  }
+  .typing span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-bright);
+    opacity: 0.55;
+    animation: typingBounce 1.2s infinite ease-in-out;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.30s; }
+  @keyframes typingBounce {
+    0%,80%,100% { transform: translateY(0); opacity: 0.55; }
+    40%         { transform: translateY(-4px); opacity: 1; }
+  }
+  .je-card {
+    align-self: flex-start;
+    width: 88%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-1);
+  }
+  .je-card .je-head {
+    display: flex; justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--text-2);
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+  .je-card .je-head .ok { color: var(--teal-bright); }
+  .je-card .je-row { display: flex; justify-content: space-between; padding: 2px 0; }
+  .je-card .je-row .acct { color: var(--text-2); }
+  .je-card .je-row.dr  .amt { color: var(--text-1); }
+  .je-card .je-row.cr  .amt { color: var(--text-1); }
+
+  /* ─────────── Product moments ─────────── */
+  /* v6: gap collapsed 160 → 80. Each context-line + product-card
+     wrapped in .moment-block so the context-line sits 24px above its
+     UI element instead of inheriting the inter-section gap. */
+  .moments {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    margin-top: 0;
+  }
+  .moment-block {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .moment-block > .moments-context {
+    margin-bottom: 0;
+  }
+
+  /* Financial Statements moment */
+  .fs {
+    background: rgba(255,255,255,0.018);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.30);
+  }
+  .fs-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+  .fs-bar .right { color: var(--text-3); }
+  .fs-tabs {
+    display: flex; gap: 28px;
+    padding: 16px 22px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .fs-tabs::-webkit-scrollbar { display: none; }
+  .fs-tab {
+    padding-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .fs-tab.active {
+    color: var(--text-1);
+    border-bottom-color: var(--teal-bright);
+    animation: fsTabPulse 3s ease-in-out infinite;
+  }
+  @keyframes fsTabPulse {
+    0%, 100% { border-bottom-color: var(--teal-bright); }
+    50%      { border-bottom-color: rgba(0, 196, 140, 0.45); }
+  }
+  .fs-narration {
+    margin: 18px 22px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(0, 196, 140, 0.18);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .fs-narration .star {
+    color: var(--teal-bright);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .fs-narration .body { color: var(--text-1); font-size: 14.5px; line-height: 1.55; }
+  .fs-narration .body strong { color: var(--teal-bright); font-weight: 600; }
+  .fs-narration .pill { margin-left: auto; }
+  .fs-table {
+    padding: 0 22px 24px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .fs-thead, .fs-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 0.6fr;
+    padding: 12px 0;
+    align-items: baseline;
+  }
+  .fs-thead {
+    color: var(--text-3);
+    border-bottom: 1px solid var(--border);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .fs-row {
+    border-bottom: 1px solid var(--border);
+    color: var(--text-1);
+  }
+  .fs-row .acct { color: var(--text-1); }
+  .fs-row .num  { text-align: right; }
+  .fs-row .num.up   { color: var(--teal-bright); }
+  .fs-row .num.down { color: var(--red); }
+  .fs-row.section-hd {
+    color: var(--text-2);
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    padding: 18px 0 10px;
+    border-bottom-color: transparent;
+  }
+  .fs-row.total {
+    color: var(--teal-bright);
+    font-weight: 500;
+  }
+
+  /* Reconciliation moment */
+  .rec {
+    background: rgba(255,255,255,0.018);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.30);
+  }
+  .rec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+  .rec-head .title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  .rec-head .stats {
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .rec-head .stats strong { color: var(--teal-bright); font-weight: 500; }
+
+  .rec-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 120px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+  .rec-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rec-col .col-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 4px;
+  }
+  .rec-tx {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-2);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--text-1);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 480ms ease, transform 480ms ease;
+  }
+  [data-rec-ledger-row].rec-tx { transform: translateX(20px); }
+  .rec-tx.shown { opacity: 1; transform: translateX(0); }
+  .rec-tx .top { display: flex; justify-content: space-between; }
+  .rec-tx .when { color: var(--text-3); font-size: 10.5px; letter-spacing: 0.06em; }
+  .rec-tx .amt { color: var(--text-1); }
+  .rec-tx .desc { color: var(--text-2); font-size: 11.5px; font-family: var(--font-sans); }
+  .rec-svg {
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .rec-link {
+    fill: none;
+    stroke: var(--teal-bright);
+    stroke-width: 1.5;
+    stroke-dasharray: 240;
+    stroke-dashoffset: 240;
+    opacity: 0.6;
+    transition: stroke-dashoffset 600ms ease;
+  }
+  .rec-link.drawn { stroke-dashoffset: 0; }
+  .rec-stage-2 { grid-template-rows: auto auto; }
+  .rec-mid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    position: relative;
+  }
+  .rec-mid svg.bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tier-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    text-transform: uppercase;
+    border: 1px solid;
+    z-index: 1;
+    background: var(--bg);
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+  .tier-badge.show { opacity: 1; }
+  /* v6: dispatch CSS · badges start invisible + scaled-down, then
+     animateReconLines() sets opacity:1 + transform:scale(1) inline. */
+  [data-recon-badge] {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .tier-rule    { color: var(--teal-bright); border-color: rgba(0,196,140,0.40); background: rgba(0,196,140,0.10); }
+  .tier-pattern { color: var(--amber);       border-color: rgba(212,168,75,0.40); background: rgba(212,168,75,0.10); }
+  .tier-ai      { color: var(--purple);      border-color: rgba(124,58,237,0.40); background: rgba(124,58,237,0.10); }
+
+  /* Audit Bridge moment */
+  .audit {
+    background: rgba(255,255,255,0.018);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.30);
+  }
+  .audit-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .audit-head .title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  .audit-head .stamp {
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .audit-rows { display: flex; flex-direction: column; gap: 8px; }
+  .audit-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .audit-row .check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .audit-row.pass .check { background: rgba(0,196,140,0.15); color: var(--teal-bright); }
+  .audit-row.warn .check { background: var(--amber-soft); color: var(--amber); }
+  .audit-row svg { width: 11px; height: 11px; }
+  .audit-row .label { flex: 1; color: var(--text-1); }
+  .audit-row .meta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .audit-row.warn .meta { color: var(--amber); animation: warnPulse 2.4s ease-in-out infinite; }
+  @keyframes warnPulse {
+    0%,100% { opacity: 1; }
+    50%     { opacity: 0.55; }
+  }
+
+  .audit-foot {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .audit-foot .num {
+    font-family: var(--font-mono);
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--teal-bright);
+    letter-spacing: -0.02em;
+  }
+  .audit-foot .lbl {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+
+  .audit-2027 {
+    margin-top: 28px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--teal-soft);
+    border: 1px solid rgba(0, 196, 140, 0.18);
+    color: var(--text-1);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .audit-2027 strong { color: var(--text-1); font-weight: 600; }
+  .audit-2027 .underline {
+    color: var(--teal-bright);
+    border-bottom: 1px dashed var(--teal-bright);
+    padding-bottom: 1px;
+  }
+
+  /* ─────────── Learning Engine (v7 · card-based, fixed height) ─────────── */
+  [data-learning] {
+    max-width: 900px;
+    margin: 0 auto;
+    height: 620px;
+    overflow: hidden;
+    position: relative;
+    transition: opacity 0.6s;
+  }
+  .learn-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: absolute;
+    inset: 0;
+    padding: 0;
+  }
+  .lcard {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 22px 28px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  .lcard.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .lcard.auto-glow {
+    border-color: rgba(0, 196, 140, 0.35);
+    box-shadow: 0 0 24px rgba(0, 196, 140, 0.08);
+  }
+  .lcard-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .lcard-merchant {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-1);
+    letter-spacing: 0.03em;
+  }
+  .lcard-amt {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--red);
+  }
+  .lcard-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-3);
+    letter-spacing: 0.04em;
+  }
+  .lcard-cat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--teal-bright);
+    font-weight: 500;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .lcard-cat.show { opacity: 1; }
+  .lcard-cat .check { font-size: 14px; }
+  .lcard-note {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-3);
+    letter-spacing: 0.03em;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .lcard-note.show { opacity: 1; }
+  .auto-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--teal);
+    color: #0B0F14;
+    margin-left: 6px;
+  }
+  .learn-foot {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--text-2);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .learn-foot strong {
+    color: var(--text-1);
+    font-weight: 500;
+  }
+  .learn-context {
+    text-align: center;
+    margin-bottom: 28px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .moments-context {
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    padding-left: 2px;
+  }
+  /* Aminah typing dots (v6 dispatch CSS) */
+  .typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+    opacity: 0;
+  }
+  .typing-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00A684;
+    animation: typingDotPulse 1.4s infinite ease-in-out;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typingDotPulse {
+    0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+    40%           { opacity: 1;   transform: scale(1); }
+  }
+  /* Status dot (v6 · supersedes v5 dotPulse on .pill .dot) */
+  [data-status-dot] {
+    animation: statusPulse 2s infinite ease-in-out;
+  }
+  @keyframes statusPulse {
+    0%, 100% { opacity: 0.6; }
+    50%      { opacity: 1; }
+  }
+  /* Aminah JE card (rendered inside the answer bubble by typeHTML when
+     the response includes JE markup) */
+  .je-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border-2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .je-card .je-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-2);
+    font-size: 10.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .je-card .balanced { color: var(--teal-bright); }
+  .je-card .je-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 0;
+    color: var(--text-1);
+  }
+  .je-card .je-amount { color: var(--text-1); }
+  /* Aminah numeric highlight (used inside answers) */
+  .teal-num {
+    color: var(--teal-bright);
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+
+  /* ─────────── Trust strip ─────────── */
+  .trust {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+  .trust-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trust-row span::before {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--teal-bright);
+  }
+
+  /* ─────────── Final CTA ─────────── */
+  .final {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.025);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .final::before {
+    content: '';
+    position: absolute;
+    width: 800px; height: 600px;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, var(--teal-glow), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .final .container { position: relative; z-index: 1; }
+  .final h2 { max-width: 720px; margin: 0 auto; }
+  .final p  { margin: 18px auto 0; max-width: 480px; }
+  .final-actions { margin-top: 32px; }
+  .final .email {
+    display: block;
+    margin-top: 18px;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .final .email a { color: var(--text-2); border-bottom: 1px dashed var(--border-2); }
+  .final .email a:hover { color: var(--teal-bright); border-color: var(--teal-bright); }
+
+  /* ─────────── Footer ─────────── */
+  footer { padding: 32px 0; }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+  .footer-inner a { color: var(--text-3); }
+  .footer-inner a:hover { color: var(--text-1); }
+
+  /* ─────────── Reveal animations ─────────── */
+  .reveal,
+  .slide-up,
+  .slide-right,
+  .slide-left {
+    opacity: 0;
+    transition: opacity 800ms ease, transform 800ms ease;
+    will-change: opacity, transform;
+  }
+  .slide-up    { transform: translateY(40px); }
+  .slide-right { transform: translateX(60px); }
+  .slide-left  { transform: translateX(-60px); }
+  .reveal      { transform: translateY(20px); }
+  .visible.reveal,
+  .visible.slide-up,
+  .visible.slide-right,
+  .visible.slide-left {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Stagger helper for list items */
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 600ms ease, transform 600ms ease;
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  .stagger.visible > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Aminah message stagger · kicks in after .visible is added */
+  .aminah-stream > .msg,
+  .aminah-stream > .typing,
+  .aminah-stream > .je-card {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 500ms ease, transform 500ms ease;
+  }
+  .aminah-stream.playing > .msg,
+  .aminah-stream.playing > .typing,
+  .aminah-stream.playing > .je-card {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .orb { animation: none; }
+    .typing span { animation: none; opacity: 1; }
+    .audit-row.warn .meta { animation: none; }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+
+  /* ─────────── Responsive ─────────── */
+  @media (max-width: 980px) {
+    section { padding: 80px 0; }
+    .hero { padding: 56px 0 80px; }
+    .hero-dash { margin-top: 64px; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .kpi { border-bottom: 1px solid var(--border); }
+    .kpi:nth-child(2) { border-right: none; }
+    .aminah-grid { grid-template-columns: 1fr; gap: 56px; }
+    .moments { gap: 96px; }
+    .rec-stage { grid-template-columns: 1fr; gap: 18px; }
+    .rec-mid { flex-direction: row; flex-wrap: wrap; height: auto; padding: 6px 0; }
+    .rec-mid svg.bg-svg { display: none; }
+    .nav-right a:not(.btn) { display: none; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 20px; }
+    h1 { font-size: 44px; }
+    h2 { font-size: 32px; }
+    .product-headline .co { font-size: 18px; }
+    .kpi { padding: 18px 16px; }
+    .kpi .num { font-size: 22px; }
+    .fs-thead, .fs-row { grid-template-columns: 1.6fr 1fr 1fr; }
+    .fs-row .col-prior, .fs-row .col-pct, .fs-thead .col-prior, .fs-thead .col-pct { display: none; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .trust-row { justify-content: flex-start; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ════════════ NAV ════════════ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">HASEEB.</a>
+    <div class="nav-right">
+      <a href="haseeb-small-business.html">Small Business</a>
+      <a href="haseeb-corporate.html">Corporate</a>
+      <a href="#book" class="btn btn-primary">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero" id="top">
+  <div class="container">
+    <h1 class="reveal" style="transition-delay: 80ms;">
+      Kuwait’s AI native accountant.
+      <span class="line2">Built for the Gulf.</span>
+    </h1>
+    <p class="subhead reveal" style="transition-delay: 220ms;">
+      Haseeb learns your business from day one. It understands your merchants, categories, patterns, and local workflows. The more your team uses it, the less manual work they do. Audit ready by design.
+    </p>
+    <div class="hero-cta reveal" style="transition-delay: 360ms;">
+      <a href="#book" class="btn btn-primary btn-large">Book a Demo</a>
+    </div>
+    <div class="hero-trust reveal" style="transition-delay: 480ms;">
+      <span>AI native</span>
+      <span>Audit ready</span>
+      <span>Built for the Gulf</span>
+    </div>
+
+    <div class="hero-dash slide-up" style="transition-delay: 480ms;">
+      <div class="product-frame">
+        <div class="product-bar">
+          <div class="left">
+            <span style="font-weight: 700; color: var(--text-1);">HASEEB.</span>
+            <span>·</span>
+            <span data-bilingual data-en="TENANT · THE COMPANY W.L.L." data-ar="المستأجر · الشركة ذ.م.م">TENANT · THE COMPANY W.L.L.</span>
+          </div>
+          <div class="right">
+            <span class="pill"><span class="dot" data-status-dot></span> Aminah online</span>
+            <span class="pill"><span class="dot purple-dot" data-status-dot style="background: var(--purple); box-shadow: 0 0 0 3px var(--purple-soft);"></span> Engine active</span>
+            <span class="pill audit">Audit <span class="num">14&nbsp;/&nbsp;15</span></span>
+            <span class="pill aminah">Aminah</span>
+          </div>
+        </div>
+
+        <div class="product-headline">
+          <div class="co">The Company W.L.L. <span class="ar" style="color: var(--text-2); font-weight: 500; font-size: 17px; margin-inline-start: 8px;">الشركة ذ.م.م</span></div>
+          <div class="meta"><span data-bilingual data-en="Owner view" data-ar="عرض المالك">Owner view</span> · April 2026 close · Day 5 of 8 · 14:22 KWT</div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="num" data-kpi="48420.750">48,420.750</div>
+            <div class="label" data-bilingual data-en="Revenue this month" data-ar="إيرادات هذا الشهر">Revenue this month</div>
+            <div class="delta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 14 12 9 17 14"/></svg> 14% vs last month</div>
+          </div>
+          <div class="kpi">
+            <div class="num" data-kpi="38712.090">38,712.090</div>
+            <div class="label">Expenses</div>
+            <div class="delta down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 10 12 15 17 10"/></svg> 6% vs last month</div>
+          </div>
+          <div class="kpi">
+            <div class="num" data-kpi="9708.660">9,708.660</div>
+            <div class="label">Net income</div>
+            <div class="delta muted">Gross 38% · Op 20.0%</div>
+          </div>
+          <div class="kpi">
+            <div class="num" data-kpi="142850.000">142,850.000</div>
+            <div class="label">Cash position</div>
+            <div class="delta muted">KIB Operating · NBK Reserve</div>
+          </div>
+        </div>
+
+        <div class="attn-row">
+          <span class="badge">1</span>
+          <span class="text" data-attn-cycle>April close tracking for your sign off</span>
+          <span class="arrow">→</span>
+        </div>
+
+        <div class="taskbox">
+          <div class="head" data-bilingual data-en="Taskbox · 7 open" data-ar="صندوق المهام · 7 مفتوحة">Taskbox <span class="count">· 7 open</span></div>
+          <div class="task" data-task-row>
+            <span class="ow">OW</span>
+            <span class="role">Owner</span>
+            <span class="tag">Approval</span>
+            <span class="body">Sultan Center supplier invoice · 1,840.000 KWD · pending approval</span>
+            <span class="when">Today</span>
+          </div>
+          <div class="task" data-task-row>
+            <span class="ow">OW</span>
+            <span class="role">Owner</span>
+            <span class="tag">Compliance</span>
+            <span class="body">PIFSS contribution due · 2,180.000 KWD · 30 Apr 2026</span>
+            <span class="when">Yesterday</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ AMINAH ════════════ -->
+<section id="aminah" data-section="aminah">
+  <div class="container">
+    <div class="aminah-grid">
+      <div class="aminah-text slide-left">
+        <p class="eyebrow">Aminah</p>
+        <h2>Meet Aminah.<span class="line2">Your intelligent AI accountant.</span></h2>
+        <p>
+          Tell Aminah what happened today and she drafts the journal entries, categorizes transactions, and suggests postings. You review and approve with full control. She learns your business patterns and gets smarter every day. Built for Kuwaiti businesses, trained on local realities.
+        </p>
+        <p>
+          The ledger is deterministic. Aminah is read only. By architecture, not policy.
+        </p>
+      </div>
+
+      <div class="aminah-panel slide-right" data-aminah>
+        <div class="aminah-panel-head">
+          <div class="title">
+            <span class="star">✦</span>
+            <span>AMINAH</span>
+            <span class="ready">Ready to help</span>
+          </div>
+          <div class="new">+ New conversation</div>
+        </div>
+        <div class="aminah-stream" id="aminahStream">
+          <!-- v6: dispatch-provided animation pattern. Single
+               user-message + typing-dots + aminah-response triple.
+               runAminahChat() rewrites the contents on every cycle. -->
+          <div class="msg user" data-aminah-question>&nbsp;</div>
+          <div class="typing-dots" data-aminah-dots><span></span><span></span><span></span></div>
+          <div class="msg aminah" data-aminah-answer>&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ LEARNING ENGINE (v6 · programmatically built) ════════════ -->
+<section id="learning" class="tight" data-section="learning">
+  <div class="container">
+    <div class="learn-context">
+      Watch Aminah learn your business. First time she sees a merchant, she asks. By the third time, she handles it instantly, with your patterns and Kuwaiti context built in.
+    </div>
+    <!-- v6: container is built up programmatically by runLearningLoop().
+         Each merchant cycle: 3 transaction cards stacked, categorization
+         label slides in slower → faster → instant. -->
+    <div data-learning></div>
+    <div class="learn-foot">
+      <strong>Every correction teaches Aminah how your business works.</strong> By month six, she handles a target 95% on her own. You stay in control.
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PRODUCT IN MOTION ════════════ -->
+<section>
+  <div class="container">
+    <div class="moments">
+
+      <!-- 3A. Financial Statements -->
+      <div class="moment-block">
+      <div class="moments-context">
+        Financial statements that update in real time. Aminah narrates every change.
+      </div>
+      <div class="fs slide-up" data-fs>
+        <div class="fs-bar">
+          <span>Financial statements &middot; April 2026</span>
+          <span class="right">Owner view &middot; The Company W.L.L.</span>
+        </div>
+        <div class="fs-tabs" data-fs-tabs>
+          <span class="fs-tab active">Income statement</span>
+          <span class="fs-tab">Balance sheet</span>
+          <span class="fs-tab">Cash flow</span>
+          <span class="fs-tab">Changes in equity</span>
+          <span class="fs-tab">Trial balance</span>
+          <span class="fs-tab">Disclosure notes</span>
+        </div>
+        <div class="fs-narration">
+          <span class="star">&#10022;</span>
+          <span class="body" data-fs-narration>Revenue increased <strong>14%</strong> driven by consulting contracts. New invoice posted today for <strong>Alghanim Industries</strong>. Operating expenses stable. Net margin <strong>20.0%</strong>.</span>
+          <span class="pill aminah">Aminah</span>
+        </div>
+        <div class="fs-table">
+          <div class="fs-thead">
+            <span>Account</span>
+            <span class="num">Current</span>
+            <span class="num col-prior">Prior</span>
+            <span class="num">Change</span>
+            <span class="num col-pct">%</span>
+          </div>
+          <div class="fs-row section-hd"><span>Revenue</span><span></span><span></span><span></span><span></span></div>
+          <div class="fs-rows stagger">
+            <div class="fs-row" style="--i: 0;"><span class="acct">Consulting revenue</span><span class="num" data-fs-cell="consulting">38,420.750</span><span class="num col-prior">32,200.000</span><span class="num up">+6,220.750</span><span class="num col-pct up">+19%</span></div>
+            <div class="fs-row" style="--i: 1;"><span class="acct">Trading revenue</span><span class="num">10,000.000</span><span class="num col-prior">10,460.500</span><span class="num down">&minus;460.500</span><span class="num col-pct down">&minus;4%</span></div>
+            <div class="fs-row total" style="--i: 2;"><span class="acct">Total revenue</span><span class="num" data-fs-cell="totalRev">48,420.750</span><span class="num col-prior">42,660.500</span><span class="num up">+5,760.250</span><span class="num col-pct up">+14%</span></div>
+            <div class="fs-row section-hd" style="--i: 3;"><span>Operating expenses</span><span></span><span></span><span></span><span></span></div>
+            <div class="fs-row" style="--i: 4;"><span class="acct">Salaries &amp; wages</span><span class="num">22,400.000</span><span class="num col-prior">22,400.000</span><span class="num">0.000</span><span class="num col-pct">&mdash;</span></div>
+            <div class="fs-row" style="--i: 5;"><span class="acct">PIFSS contribution (11%)</span><span class="num">2,180.000</span><span class="num col-prior">2,180.000</span><span class="num">0.000</span><span class="num col-pct">&mdash;</span></div>
+            <div class="fs-row" style="--i: 6;"><span class="acct">EOSI provision (IAS 19)</span><span class="num">1,866.667</span><span class="num col-prior">1,866.667</span><span class="num">0.000</span><span class="num col-pct">&mdash;</span></div>
+            <div class="fs-row" style="--i: 7;"><span class="acct">Rent (Shuwaikh warehouse)</span><span class="num">2,400.000</span><span class="num col-prior">2,400.000</span><span class="num">0.000</span><span class="num col-pct">&mdash;</span></div>
+            <div class="fs-row" style="--i: 8;"><span class="acct">Fuel &amp; vehicles (KNPC)</span><span class="num" data-fs-cell="fuel">645.250</span><span class="num col-prior">510.300</span><span class="num down">+134.950</span><span class="num col-pct down">+26%</span></div>
+            <div class="fs-row" style="--i: 9;"><span class="acct">Telecommunications (Zain)</span><span class="num">320.000</span><span class="num col-prior">320.000</span><span class="num">0.000</span><span class="num col-pct">&mdash;</span></div>
+            <div class="fs-row" style="--i: 10;"><span class="acct">License renewal (MOC&amp;I)</span><span class="num">200.000</span><span class="num col-prior">0.000</span><span class="num down">+200.000</span><span class="num col-pct down">new</span></div>
+            <div class="fs-row" style="--i: 11;"><span class="acct">Office supplies (Jarir)</span><span class="num">180.420</span><span class="num col-prior">280.110</span><span class="num up">&minus;99.690</span><span class="num col-pct up">&minus;36%</span></div>
+            <div class="fs-row section-hd" style="--i: 12;"><span>Levies &amp; statutory</span><span></span><span></span><span></span><span></span></div>
+            <div class="fs-row" style="--i: 13;"><span class="acct">KFAS contribution (1%)</span><span class="num">97.087</span><span class="num col-prior">85.420</span><span class="num down">+11.667</span><span class="num col-pct down">+14%</span></div>
+            <div class="fs-row" style="--i: 14;"><span class="acct">NLST (2.5%)</span><span class="num">242.717</span><span class="num col-prior">213.550</span><span class="num down">+29.167</span><span class="num col-pct down">+14%</span></div>
+            <div class="fs-row" style="--i: 15;"><span class="acct">Zakat provision</span><span class="num">97.087</span><span class="num col-prior">85.420</span><span class="num down">+11.667</span><span class="num col-pct down">+14%</span></div>
+            <div class="fs-row total" style="--i: 16;"><span class="acct">Net income</span><span class="num" data-fs-cell="netIncome">9,708.660</span><span class="num col-prior">5,860.480</span><span class="num up">+3,848.180</span><span class="num col-pct up">+66%</span></div>
+          </div>
+        </div>
+      </div>
+      </div><!-- /.moment-block (FS) -->
+
+      <!-- 3B. Reconciliation -->
+      <div class="moment-block">
+      <div class="moments-context">
+        Bank transactions matched to your ledger. Rules first, then patterns, then AI.
+      </div>
+      <div class="rec slide-up" data-rec data-section="recon">
+        <div class="rec-head">
+          <span class="title">Reconciliation &middot; April 2026</span>
+          <span class="stats" data-rec-stats><span data-rec-counter>2</span> / 2 matched &middot; <strong>0 exceptions</strong></span>
+        </div>
+        <div class="rec-stage rec-stage-2">
+          <div class="rec-col">
+            <span class="col-label">Bank &middot; KIB Operating &middot; 1120-01</span>
+            <div class="rec-tx" data-rec-bank-row="0">
+              <div class="top"><span class="when">14 Apr</span><span class="amt">&minus;28.500</span></div>
+              <div class="desc">KNET POS KNPC STATION 47 SHUWAIKH</div>
+            </div>
+            <div class="rec-tx" data-rec-bank-row="1">
+              <div class="top"><span class="when">18 Apr</span><span class="amt">+8,000.000</span></div>
+              <div class="desc">SAL TRF ALGHANIM IND &mdash; INV 7012</div>
+            </div>
+          </div>
+          <div class="rec-mid">
+            <svg class="bg-svg" viewBox="0 0 120 240" preserveAspectRatio="none">
+              <path class="rec-link l1" data-recon-line d="M 0 60 C 60 60, 60 60, 120 60" />
+              <path class="rec-link l2" data-recon-line d="M 0 180 C 60 180, 60 180, 120 180" />
+            </svg>
+            <span class="tier-badge tier-rule"    data-i="0" data-recon-badge>Rule</span>
+            <span class="tier-badge tier-pattern" data-i="1" data-recon-badge>Pattern</span>
+          </div>
+          <div class="rec-col">
+            <span class="col-label">Ledger &middot; 1120-01 KIB Operating</span>
+            <div class="rec-tx" data-rec-ledger-row="0">
+              <div class="top"><span class="when">14 Apr</span><span class="amt">28.500 Cr</span></div>
+              <div class="desc">Fuel expense (5310) &middot; KNPC fuel</div>
+            </div>
+            <div class="rec-tx" data-rec-ledger-row="1">
+              <div class="top"><span class="when">18 Apr</span><span class="amt">8,000.000 Dr</span></div>
+              <div class="desc">AR &middot; Alghanim Inv 7012 paid</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div><!-- /.moment-block (Recon) -->
+
+      <!-- 3C. Audit Bridge -->
+      <div class="moment-block">
+      <div class="moments-context">
+        15 checks running continuously. Your auditor sees the results, not the mess.
+      </div>
+      <div class="audit slide-up" data-audit data-section="audit">
+        <div class="audit-head">
+          <span class="title">Audit checks &middot; today</span>
+          <span class="stamp" data-audit-time>26 Apr 2026 &middot; 14:22 KWT</span>
+        </div>
+        <div class="audit-rows">
+          <div class="audit-row pass" data-audit-check>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="label">Trial balance integrity</span>
+            <span class="meta">Pass</span>
+          </div>
+          <div class="audit-row pass" data-audit-check>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="label">Period lock enforcement</span>
+            <span class="meta">Pass</span>
+          </div>
+          <div class="audit-row pass" data-audit-check>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="label">Bank reconciliation coverage</span>
+            <span class="meta">Pass</span>
+          </div>
+          <div class="audit-row pass" data-audit-check>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="label">FX revaluation consistency</span>
+            <span class="meta">Pass</span>
+          </div>
+          <div class="audit-row pass" data-audit-check>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            <span class="label">Payroll → ledger reconciliation</span>
+            <span class="meta">Pass</span>
+          </div>
+          <div class="audit-row warn" data-audit-check>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+            <span class="label">Manual JE · review pending</span>
+            <span class="meta">1 open</span>
+          </div>
+        </div>
+        <div class="audit-foot">
+          <span class="num"><span data-audit-counter>0</span> / 15</span>
+          <span class="lbl">checks passing · 1 awaiting review</span>
+        </div>
+        <div class="audit-2027">
+          <strong>XBRL filing becomes <span class="underline">mandatory</span> for all Kuwaiti businesses in 2027.</strong> Audit Bridge is included with every plan. From bank statement to filed return.
+        </div>
+      </div>
+      </div><!-- /.moment-block (Audit) -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ TRUST STRIP ════════════ -->
+<section class="trust tight" style="padding: 32px 0;">
+  <div class="container">
+    <div class="trust-row">
+      <span>IFRS aligned</span>
+      <span>SHA256 audit chain</span>
+      <span>Bilingual EN / AR</span>
+      <span>Built in Kuwait</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FINAL CTA ════════════ -->
+<section class="final" id="book">
+  <div class="container reveal">
+    <h2>See it with your data.</h2>
+    <p>30 minutes. Your team. Your real world close.</p>
+    <div class="final-actions">
+      <a href="mailto:hello@haseeb.com?subject=Haseeb%20Demo%20Request" class="btn btn-primary btn-large">Book a Demo</a>
+    </div>
+    <span class="email">or email <a href="mailto:hello@haseeb.com">hello@haseeb.com</a></span>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="container footer-inner">
+    <div><a href="#top" class="brand" style="font-size: 13.5px;">HASEEB.</a></div>
+    <div>Aljasem Financial Technology · Kuwait</div>
+    <div><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<script>
+  // v7 · CTO-direct animation rewrite
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Sticky nav
+  (function(){
+    var nav = document.getElementById('nav');
+    if(!nav) return;
+    function check(){ nav.classList.toggle('scrolled', window.scrollY > 50); }
+    check();
+    window.addEventListener('scroll', check, {passive:true});
+  })();
+
+  // Hero fade-in on load
+  window.addEventListener('load', function(){
+    document.querySelectorAll('.hero .reveal, .hero .slide-up').forEach(function(el){
+      el.classList.add('visible');
+    });
+  });
+
+  // Generic reveal-on-view
+  (function(){
+    var els = document.querySelectorAll('.reveal, .slide-up, .slide-right, .slide-left, .stagger');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  })();
+
+  // ── Helpers ──
+  function fmtKWD(n){
+    var a = Math.abs(n);
+    var s = a.toLocaleString('en-US',{minimumFractionDigits:3,maximumFractionDigits:3});
+    return n < 0 ? '-'+s : s;
+  }
+
+  // ── KPI TICKER: slot-text departure-board roll ──
+  var ROLL_DIGIT_PCT = 9.0909; // 100/11 rows in strip below
+
+  function buildNumRoll(el, str){
+    el.innerHTML = '';
+    el.classList.add('roll');
+    for(var i=0;i<str.length;i++){
+      var ch = str[i];
+      var col = document.createElement('span');
+      col.className = 'rcol';
+      var track = document.createElement('span');
+      track.className = 'rtrack';
+      if(/[0-9]/.test(ch)){
+        for(var d=0;d<=9;d++){ var s=document.createElement('span'); s.textContent=d; track.appendChild(s); }
+        track.dataset.kind='digit';
+        (function(t,d){ requestAnimationFrame(function(){ t.style.transform='translateY(-'+(d*10)+'%)'; }); })(track, parseInt(ch,10));
+      } else {
+        var s2=document.createElement('span'); s2.textContent=ch; track.appendChild(s2);
+        track.dataset.kind='sep';
+      }
+      col.appendChild(track);
+      el.appendChild(col);
+    }
+    el._str = str;
+  }
+
+  function rollNum(el, newStr){
+    if(!el._str || el._str.length !== newStr.length){ buildNumRoll(el, newStr); return; }
+    var cols = el.querySelectorAll('.rcol');
+    for(var i=0;i<newStr.length;i++){
+      var ch = newStr[i];
+      var track = cols[i].querySelector('.rtrack');
+      if(/[0-9]/.test(ch) && track.dataset.kind==='digit'){
+        (function(t,d,delay){ setTimeout(function(){ t.style.transform='translateY(-'+(d*10)+'%)'; }, delay); })(track, parseInt(ch,10), i*45);
+      } else if(track.dataset.kind==='sep'){
+        track.firstChild.textContent = ch;
+      } else {
+        // kind changed (e.g. sign appeared); rebuild
+        buildNumRoll(el, newStr); return;
+      }
+    }
+    el._str = newStr;
+  }
+
+  function initKPIs(){
+    document.querySelectorAll('[data-kpi]').forEach(function(el){
+      var base = parseFloat(el.dataset.kpi);
+      el._base = base;
+      buildNumRoll(el, fmtKWD(base));
+      setTimeout(function tick(){
+        var drift = (Math.random()-0.4) * el._base * 0.008;
+        el._base = el._base + drift;
+        rollNum(el, fmtKWD(el._base));
+        setTimeout(tick, 4000);
+      }, 2200);
+    });
+  }
+
+  // ── AMINAH CHAT: word-by-word typing with cycling ──
+  var aConvos = [
+    { q:"What's our cash position this week?",
+      a:'You have <span class="teal-num">142,850.000 KWD</span> across 2 bank accounts. KIB Operating holds <span class="teal-num">98,450.000</span> and NBK Reserve holds <span class="teal-num">44,400.000</span>. Revenue this month is <span class="teal-num">48,420.750 KWD</span>, up <span class="teal-num">14%</span> vs March.' },
+    { q:"How much do we owe KNPC this month?",
+      a:'You have 3 outstanding invoices from KNPC totalling <span class="teal-num">94.250 KWD</span>. Two are due within 7 days. One is 3 days overdue for <span class="teal-num">28.500 KWD</span>.' },
+    { q:"Draft a journal entry for the Shuwaikh warehouse rent",
+      a:'<div class="je-card"><div class="je-header">JOURNAL ENTRY \u00b7 DRAFT <span class="balanced">BALANCED \u2713</span></div><div class="je-row">Dr \u00b7 Rent expense (5210) <span class="je-amount">2,400.000</span></div><div class="je-row">Cr \u00b7 KIB Operating (1120) <span class="je-amount">2,400.000</span></div></div>' }
+  ];
+  var aIdx = 0;
+  function initAminah(){
+    var qEl = document.querySelector('[data-aminah-question]');
+    var aEl = document.querySelector('[data-aminah-answer]');
+    var dots = document.querySelector('[data-aminah-dots]');
+    if(!qEl||!aEl) return;
+
+    function cycle(){
+      var c = aConvos[aIdx];
+      // Fade out old
+      qEl.style.transition='opacity 0.3s'; qEl.style.opacity='0';
+      aEl.style.transition='opacity 0.3s'; aEl.style.opacity='0';
+      if(dots) dots.style.opacity='0';
+
+      // Show question after brief pause
+      setTimeout(function(){
+        qEl.textContent = c.q;
+        qEl.style.opacity='1';
+      }, 600);
+
+      // Show typing dots
+      setTimeout(function(){
+        if(dots){ dots.style.transition='opacity 0.3s'; dots.style.opacity='1'; }
+      }, 1200);
+
+      // Hide dots, type answer
+      setTimeout(function(){
+        if(dots) dots.style.opacity='0';
+        aEl.style.opacity='1';
+        // If HTML (JE card), just show it
+        if(c.a.indexOf('<div')!==-1){
+          aEl.innerHTML = c.a;
+        } else {
+          // Word by word: strip tags, type plaintext, then set full HTML at end
+          aEl.innerHTML = '';
+          var tmp = document.createElement('div');
+          tmp.innerHTML = c.a;
+          var plainWords = tmp.textContent.split(/\s+/);
+          var wi = 0;
+          function addW(){
+            if(wi >= plainWords.length){
+              // Final: set full HTML with teal highlighting
+              aEl.innerHTML = c.a;
+              return;
+            }
+            aEl.textContent += (wi>0?' ':'')+plainWords[wi];
+            wi++;
+            setTimeout(addW, 55);
+          }
+          addW();
+        }
+      }, 2200);
+
+      // Cycle to next
+      setTimeout(function(){
+        aIdx = (aIdx+1) % aConvos.length;
+        cycle();
+      }, 9000);
+    }
+    cycle();
+  }
+
+  // ── LEARNING ENGINE: self-contained cards, fixed container, faster ──
+  var lMerchants = [
+    {name:'KNPC SHUWAIKH', amt:'-28.500', cat:'Fuel expense', dates:['10 Mar 2026','02 Apr 2026','21 Apr 2026']},
+    {name:'ZAIN TELECOM MONTHLY', amt:'-320.000', cat:'Telecom expense', dates:['01 Mar 2026','01 Apr 2026','01 May 2026']},
+    {name:'KNET POS SULTAN CENTER SALMIYA', amt:'-142.300', cat:'Office supplies', dates:['10 Mar 2026','02 Apr 2026','21 Apr 2026']}
+  ];
+  var lIdx = 0;
+  function initLearning(){
+    var box = document.querySelector('[data-learning]');
+    if(!box) return;
+
+    function mkCard(m, beat){
+      var amts = [m.amt, (parseFloat(m.amt)*1.09).toFixed(3), (parseFloat(m.amt)*0.97).toFixed(3)];
+      var catLabels = [
+        '<span class="check">\u2713</span> '+m.cat,
+        '<span class="check">\u2713</span> '+m.cat,
+        '<span class="check">\u2713\u2713</span> '+m.cat+' <span class="auto-pill">AUTO</span>'
+      ];
+      var notes = [
+        'First time seeing this merchant.',
+        'Learned from 1 prior transaction.',
+        'Learned from 2 prior transactions. No review needed.'
+      ];
+      var d = document.createElement('div');
+      d.className = 'lcard';
+      if(beat===2) d.dataset.glow='1';
+      d.innerHTML = '<div class="lcard-top"><span class="lcard-merchant">'+m.name+'</span><span class="lcard-amt">'+amts[beat]+' KWD</span><span class="lcard-date">'+m.dates[beat]+'</span></div><div class="lcard-cat" data-lcat>'+catLabels[beat]+'</div><div class="lcard-note" data-lnote>'+notes[beat]+'</div>';
+      return d;
+    }
+
+    function run(){
+      var m = lMerchants[lIdx];
+      box.innerHTML = '<div class="learn-cards" id="lcards"></div>';
+      box.style.opacity='1';
+      var wrap = document.getElementById('lcards');
+
+      // Card 1
+      var c1 = mkCard(m, 0);
+      wrap.appendChild(c1);
+      setTimeout(function(){ c1.classList.add('visible'); }, 80);
+      setTimeout(function(){ c1.querySelector('[data-lcat]').classList.add('show'); }, 600);
+      setTimeout(function(){ c1.querySelector('[data-lnote]').classList.add('show'); }, 900);
+
+      // Card 2
+      setTimeout(function(){
+        var c2 = mkCard(m, 1);
+        wrap.appendChild(c2);
+        setTimeout(function(){ c2.classList.add('visible'); }, 60);
+        setTimeout(function(){ c2.querySelector('[data-lcat]').classList.add('show'); }, 300);
+        setTimeout(function(){ c2.querySelector('[data-lnote]').classList.add('show'); }, 500);
+      }, 2200);
+
+      // Card 3 with teal glow
+      setTimeout(function(){
+        var c3 = mkCard(m, 2);
+        wrap.appendChild(c3);
+        setTimeout(function(){ c3.classList.add('visible'); c3.classList.add('auto-glow'); }, 50);
+        setTimeout(function(){ c3.querySelector('[data-lcat]').classList.add('show'); }, 150);
+        setTimeout(function(){ c3.querySelector('[data-lnote]').classList.add('show'); }, 280);
+      }, 4000);
+
+      // Fade and next
+      setTimeout(function(){
+        box.style.transition='opacity 0.5s';
+        box.style.opacity='0';
+        setTimeout(function(){
+          lIdx = (lIdx+1)%lMerchants.length;
+          run();
+        }, 600);
+      }, 7000);
+    }
+    run();
+  }
+
+  // ── FINANCIAL STATEMENT NARRATION CYCLING ──
+  var fsNarrations = [
+    'Revenue increased <strong>14%</strong> driven by consulting contracts. New invoice posted today for <strong>Alghanim Industries</strong>. Operating expenses stable. Net margin <strong>20.0%</strong>.',
+    '<strong>PIFSS</strong> and <strong>EOSI</strong> accruals on track for month end. <strong>KFAS / NLST / Zakat</strong> levies recomputed against revised net.',
+    'Fuel expense increased <strong>26%</strong> \u00b7 3 additional fleet vehicles added in March. <strong>KNPC</strong> vendor flagged for review.',
+    'Consulting revenue up <strong>19%</strong> driven by <strong>Alghanim Industries</strong> contract. Trading revenue down <strong>4%</strong>. License renewal (MOC&I) is a new line item this month.'
+  ];
+  var fsIdx = 0;
+  function initFSNarration(){
+    var el = document.querySelector('[data-fs-narration]');
+    if(!el) return;
+    setInterval(function(){
+      el.style.transition='opacity 0.4s';
+      el.style.opacity='0';
+      setTimeout(function(){
+        fsIdx = (fsIdx+1) % fsNarrations.length;
+        el.innerHTML = fsNarrations[fsIdx];
+        el.style.opacity='1';
+      },450);
+    }, 5000);
+  }
+
+  // ── RECONCILIATION: reveal cards sequentially then draw lines ──
+  function initRecon(){
+    // Reveal bank rows
+    var bankRows = document.querySelectorAll('[data-rec-bank-row]');
+    var ledgerRows = document.querySelectorAll('[data-rec-ledger-row]');
+    var lines = document.querySelectorAll('[data-recon-line]');
+    var badges = document.querySelectorAll('[data-recon-badge]');
+
+    // Sequential reveal
+    bankRows.forEach(function(r,i){
+      setTimeout(function(){ r.classList.add('shown'); }, 400 + i*1800);
+    });
+    ledgerRows.forEach(function(r,i){
+      setTimeout(function(){ r.classList.add('shown'); }, 1200 + i*1800);
+    });
+
+    // Draw SVG lines after cards appear
+    lines.forEach(function(line,i){
+      try {
+        var len = line.getTotalLength();
+        line.style.strokeDasharray = len;
+        line.style.strokeDashoffset = len;
+        line.style.transition = 'none';
+        setTimeout(function(){
+          line.style.transition = 'stroke-dashoffset 0.7s ease-in-out';
+          line.style.strokeDashoffset = '0';
+        }, 1600 + i*1800);
+      } catch(e){}
+    });
+
+    // Show badges after lines
+    badges.forEach(function(b,i){
+      setTimeout(function(){
+        b.style.opacity='1';
+        b.style.transform='scale(1)';
+      }, 2200 + i*1800);
+    });
+  }
+
+  // ── AUDIT: stagger checks, count up ──
+  function initAudit(){
+    var checks = document.querySelectorAll('[data-audit-check]');
+    checks.forEach(function(c,i){
+      c.style.opacity='0';
+      c.style.transform='translateX(30px)';
+      c.style.transition='opacity 0.45s ease, transform 0.45s ease';
+      setTimeout(function(){
+        c.style.opacity='1';
+        c.style.transform='translateX(0)';
+      }, 200 + i*180);
+    });
+    // Count up
+    var counter = document.querySelector('[data-audit-counter]');
+    if(counter){
+      var n=0;
+      var iv = setInterval(function(){
+        n++;
+        counter.textContent=n;
+        if(n>=14) clearInterval(iv);
+      },90);
+    }
+  }
+
+  // ── AUDIT TIMESTAMP: live ──
+  function initAuditTime(){
+    var ts = document.querySelector('[data-audit-time]');
+    if(!ts) return;
+    function upd(){
+      var d=new Date();
+      ts.textContent='26 Apr 2026 \u00b7 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' KWT';
+    }
+    upd();
+    setInterval(upd, 30000);
+  }
+
+  // ── BILINGUAL LABEL SWITCH: vertical roll ──
+  function initBilingual(){
+    var els = document.querySelectorAll('[data-bilingual]');
+    if(!els.length) return;
+    var showAr = false;
+    setInterval(function(){
+      showAr = !showAr;
+      els.forEach(function(el){
+        // roll up out
+        el.style.transition='transform 0.32s cubic-bezier(0.4,0,1,1),opacity 0.32s';
+        el.style.transform='translateY(-60%)';
+        el.style.opacity='0';
+        setTimeout(function(){
+          el.textContent = showAr ? el.dataset.ar : el.dataset.en;
+          el.style.direction = showAr ? 'rtl' : 'ltr';
+          // jump below, then roll in
+          el.style.transition='none';
+          el.style.transform='translateY(60%)';
+          requestAnimationFrame(function(){
+            el.style.transition='transform 0.4s cubic-bezier(0.22,1,0.36,1),opacity 0.4s';
+            el.style.transform='translateY(0)';
+            el.style.opacity='1';
+          });
+        },330);
+      });
+    }, 5000);
+  }
+
+  // ── TASKBOX ITEM CYCLING ──
+  var taskItems = [
+    {tag:'Approval', body:'Sultan Center supplier invoice \u00b7 1,840.000 KWD \u00b7 pending approval', when:'Today'},
+    {tag:'Compliance', body:'PIFSS contribution due \u00b7 2,180.000 KWD \u00b7 30 Apr 2026', when:'Yesterday'},
+    {tag:'Question', body:'KNPC fuel charges higher than usual \u00b7 review needed', when:'Today'},
+    {tag:'Approval', body:'KGL Logistics \u00b7 bill BILL-2026-0091 \u00b7 480.000 KWD', when:'2 days ago'},
+    {tag:'Compliance', body:'KFAS contribution accrual ready \u00b7 97.087 KWD', when:'Today'},
+    {tag:'Question', body:'Zain Telecom duplicate charge flagged \u00b7 320.000 KWD', when:'Yesterday'}
+  ];
+  var taskIdx = 2;
+  function initTaskCycle(){
+    var rows = document.querySelectorAll('[data-task-row]');
+    if(rows.length<2) return;
+    setInterval(function(){
+      // Fade out both
+      rows.forEach(function(r){ r.style.transition='opacity 0.4s'; r.style.opacity='0'; });
+      setTimeout(function(){
+        rows.forEach(function(r,i){
+          var t = taskItems[(taskIdx+i)%taskItems.length];
+          r.querySelector('.tag').textContent = t.tag;
+          r.querySelector('.body').textContent = t.body;
+          r.querySelector('.when').textContent = t.when;
+          r.style.opacity='1';
+        });
+        taskIdx = (taskIdx+2)%taskItems.length;
+      },500);
+    }, 7000);
+  }
+
+  // ── ATTENTION ROW CYCLING ──
+  var attnItems = [
+    'April close tracking for your sign off',
+    'Supplier invoice pending approval \u00b7 340.000 KWD',
+    'PIFSS contribution deadline approaching \u00b7 30 Apr',
+    'Bank reconciliation 98% complete \u00b7 2 items remaining'
+  ];
+  var attnIdx = 0;
+  function initAttnCycle(){
+    var el = document.querySelector('[data-attn-cycle]');
+    if(!el) return;
+    setInterval(function(){
+      el.style.transition='opacity 0.4s';
+      el.style.opacity='0';
+      setTimeout(function(){
+        attnIdx = (attnIdx+1) % attnItems.length;
+        el.textContent = attnItems[attnIdx];
+        el.style.opacity='1';
+      },450);
+    }, 12000);
+  }
+
+  // ── INIT ──
+  if(!reducedMotion){
+    document.addEventListener('DOMContentLoaded', function(){
+      initKPIs();
+      initBilingual();
+      initTaskCycle();
+      initAttnCycle();
+      initFSNarration();
+      initAuditTime();
+
+      var sectionObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            var s = entry.target.dataset.section;
+            if(s==='aminah') initAminah();
+            if(s==='learning') initLearning();
+            if(s==='recon') initRecon();
+            if(s==='audit') initAudit();
+            sectionObs.unobserve(entry.target);
+          }
+        });
+      }, {threshold:0.15});
+
+      document.querySelectorAll('[data-section]').forEach(function(el){
+        sectionObs.observe(el);
+      });
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Haseeb Corporate. AI Accounting for Finance Teams</title>
+<meta name="description" content="Your finance team, upgraded. Close in hours, not weeks. Audit ready by default. Built for the Gulf." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:#0B0F14;--bg-elev:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.06);--border-2:rgba(255,255,255,0.10);
+    --text-1:#E8E4DF;--text-2:rgba(232,228,223,0.55);--text-3:rgba(232,228,223,0.25);
+    --teal:#00A684;--teal-bright:#00C48C;--teal-glow:rgba(0,196,140,0.15);--teal-soft:rgba(0,196,140,0.08);
+    --red:#FD361C;--amber:#D4A84B;--purple:#7C3AED;--purple-soft:rgba(124,58,237,0.12);
+    --font-sans:'DM Sans',system-ui,sans-serif;--font-mono:'DM Mono',monospace;--font-arabic:'Noto Sans Arabic',sans-serif;
+    --max-w:1200px;
+  }
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text-1);font-family:var(--font-sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+  ::selection{background:var(--teal);color:#0B0F14}
+  a{color:inherit;text-decoration:none}
+  .container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  h1,h2,h3{margin:0;font-family:var(--font-sans);letter-spacing:-0.025em}
+  h1{font-size:clamp(44px,6.5vw,78px);font-weight:700;line-height:1.05}
+  h2{font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1}
+  h3{font-size:22px;font-weight:600;line-height:1.3}
+  p{margin:0;color:var(--text-2);font-size:18px;line-height:1.65}
+  .accent{color:var(--teal-bright)}
+  .ar{font-family:var(--font-arabic)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:10px;font-family:var(--font-sans);font-weight:500;font-size:14.5px;cursor:pointer;transition:transform 120ms,background 120ms;border:1px solid transparent;white-space:nowrap}
+  .btn-primary{background:var(--teal);color:#0B0F14;box-shadow:0 1px 2px rgba(0,0,0,0.3),0 6px 22px rgba(0,196,140,0.22)}
+  .btn-primary:hover{background:var(--teal-bright);transform:translateY(-1px)}
+  .btn-large{padding:15px 26px;font-size:15.5px}
+
+  /* Orbs */
+  .orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.5;will-change:transform}
+  .orb-1{width:650px;height:650px;top:-200px;left:-100px;background:radial-gradient(circle,rgba(0,220,170,0.16),transparent 70%);animation:od1 28s ease-in-out infinite}
+  .orb-2{width:500px;height:500px;top:500px;right:-180px;background:radial-gradient(circle,rgba(160,100,255,0.10),transparent 70%);animation:od2 32s ease-in-out infinite}
+  @keyframes od1{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,50px)}}
+  @keyframes od2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-60px)}}
+
+  /* Nav */
+  .nav{position:sticky;top:0;z-index:50;transition:background 240ms;background:transparent;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(11,15,20,0.6);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--border)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{font-weight:700;font-size:20px;letter-spacing:-0.015em}
+  .brand .sub{font-weight:400;color:var(--text-2);margin-left:8px;font-size:15px}
+  .nav-right{display:flex;align-items:center;gap:26px}
+  .nav-right a{color:var(--text-2);font-size:13.5px;font-weight:500;transition:color 120ms}
+  .nav-right a:hover{color:var(--text-1)}
+
+  /* Hero */
+  section{padding:60px 0;position:relative;z-index:1}
+  .hero{padding:60px 0 40px;text-align:center}
+  .hero h1{max-width:880px;margin:0 auto}
+  .hero .subhead{margin:20px auto 0;max-width:540px;font-size:19px}
+  .hero-cta{margin-top:32px}
+  .hero-trust{margin-top:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-3)}
+  .hero-trust span+span::before{content:'·';margin-inline-end:16px}
+
+  /* Roles section */
+  .roles-section{padding:40px 0 60px}
+  .roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:0 auto}
+  .role-card{background:rgba(255,255,255,0.018);border:1px solid var(--border);border-radius:14px;padding:28px 24px;opacity:0;transform:translateY(20px);transition:opacity 0.5s,transform 0.5s}
+  .role-card.visible{opacity:1;transform:none}
+  .role-card .role-tag{display:inline-flex;padding:4px 12px;border-radius:6px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.10em;text-transform:uppercase;font-weight:500;margin-bottom:16px}
+  .role-card .role-tag.owner{background:var(--teal-soft);color:var(--teal-bright);border:1px solid rgba(0,196,140,0.2)}
+  .role-card .role-tag.cfo{background:var(--purple-soft);color:var(--purple);border:1px solid rgba(124,58,237,0.2)}
+  .role-card .role-tag.junior{background:rgba(212,168,75,0.08);color:var(--amber);border:1px solid rgba(212,168,75,0.2)}
+  .role-card h3{margin-bottom:4px}
+  .role-card .role-ar{font-family:var(--font-arabic);font-size:15px;color:var(--text-3);margin-bottom:14px}
+  .role-card .role-desc{font-size:15px;color:var(--text-2);line-height:1.55;margin-bottom:16px}
+  .role-card .role-items{display:flex;flex-direction:column;gap:8px}
+  .role-card .ri{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--text-2);line-height:1.45}
+  .role-card .ri::before{content:'·';color:var(--text-3);flex-shrink:0;margin-top:1px}
+
+  /* Close timeline */
+  .close-section{padding:40px 0 60px}
+  .close-frame{max-width:900px;margin:0 auto;background:rgba(255,255,255,0.018);border:1px solid var(--border);border-radius:14px;padding:40px 36px;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+  .close-comparison{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;gap:0}
+  .close-col{text-align:center}
+  .close-col .label{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px}
+  .close-col .time{font-family:var(--font-mono);font-size:48px;font-weight:500;letter-spacing:-0.02em;margin-bottom:8px}
+  .close-col .unit{font-family:var(--font-mono);font-size:14px;color:var(--text-2);text-transform:uppercase;letter-spacing:0.08em}
+  .close-col.before .time{color:var(--red);text-decoration:line-through;text-decoration-color:rgba(253,54,28,0.4)}
+  .close-col.after .time{color:var(--teal-bright)}
+  .close-arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--text-3)}
+  .close-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;padding-top:28px;border-top:1px solid var(--border)}
+  .close-step{text-align:center;opacity:0;transform:translateY(12px);transition:opacity 0.4s,transform 0.4s}
+  .close-step.visible{opacity:1;transform:none}
+  .close-step .step-icon{width:36px;height:36px;border-radius:8px;margin:0 auto 10px;display:grid;place-items:center;font-size:16px}
+  .close-step .step-icon.done{background:rgba(0,196,140,0.1);color:var(--teal-bright);border:1px solid rgba(0,196,140,0.2)}
+  .close-step .step-name{font-size:13px;font-weight:500;color:var(--text-1);margin-bottom:4px}
+  .close-step .step-time{font-family:var(--font-mono);font-size:11px;color:var(--teal-bright)}
+  .close-step .step-how{font-size:12px;color:var(--text-3);margin-top:4px}
+
+  /* Audit section */
+  .audit-section{padding:40px 0 60px}
+  .audit-frame{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .audit-text h2{margin-bottom:14px}
+  .audit-text p{margin-bottom:12px;font-size:16px}
+  .audit-text .highlight{margin-top:18px;padding:14px 18px;border-radius:10px;background:var(--teal-soft);border:1px solid rgba(0,196,140,0.15);font-size:14px;color:var(--text-1);line-height:1.5}
+  .audit-text .highlight strong{color:var(--teal-bright)}
+  .audit-checks{display:flex;flex-direction:column;gap:8px}
+  .acheck{display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:8px;background:var(--bg-elev);border:1px solid var(--border);font-size:14px;opacity:0;transform:translateX(20px);transition:opacity 0.35s,transform 0.35s}
+  .acheck.visible{opacity:1;transform:none}
+  .acheck .icon{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;font-size:10px}
+  .acheck.pass .icon{background:rgba(0,196,140,0.15);color:var(--teal-bright)}
+  .acheck.warn .icon{background:rgba(212,168,75,0.12);color:var(--amber)}
+  .acheck .name{flex:1;color:var(--text-1)}
+  .acheck .status{font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.10em;text-transform:uppercase;color:var(--text-3)}
+  .acheck.warn .status{color:var(--amber);animation:wPulse 2s infinite}
+  @keyframes wPulse{0%,100%{opacity:1}50%{opacity:0.5}}
+  .audit-counter{display:flex;align-items:baseline;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .audit-counter .num{font-family:var(--font-mono);font-size:28px;font-weight:500;color:var(--teal-bright)}
+  .audit-counter .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-2)}
+
+  /* Section intros */
+  .section-intro{text-align:center;margin-bottom:32px}
+  .section-intro h2{margin-bottom:12px}
+  .section-intro p{max-width:520px;margin:0 auto;font-size:17px}
+
+  /* Trust */
+  .trust{padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .trust-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;color:var(--text-2);font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase}
+  .trust-row span::before{content:'';display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--teal-bright);margin-right:8px;vertical-align:middle}
+
+  /* Final CTA */
+  .final{text-align:center;background:rgba(255,255,255,0.025);border-top:1px solid var(--border);padding:80px 0;position:relative;overflow:hidden}
+  .final::before{content:'';position:absolute;width:700px;height:500px;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,var(--teal-glow),transparent 60%);pointer-events:none}
+  .final .container{position:relative;z-index:1}
+  .final h2{max-width:600px;margin:0 auto}
+  .final p{margin:16px auto 0;max-width:440px}
+  .final-cta{margin-top:28px}
+  .final .email{display:block;margin-top:16px;color:var(--text-3);font-family:var(--font-mono);font-size:13px}
+  .final .email a{color:var(--text-2);border-bottom:1px dashed var(--border-2)}
+
+  footer{padding:28px 0}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--text-3);font-family:var(--font-mono);font-size:11.5px}
+  .footer-inner a{color:var(--text-3)}
+  .footer-inner a:hover{color:var(--text-1)}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){.orb{animation:none}*{transition-duration:0.001ms!important;animation-duration:0.001ms!important}}
+  @media(max-width:800px){.roles-grid{grid-template-columns:1fr}.close-comparison{grid-template-columns:1fr;gap:20px}.close-arrow{transform:rotate(90deg)}.close-steps{grid-template-columns:repeat(2,1fr)}.audit-frame{grid-template-columns:1fr}.nav-right a:not(.btn){display:none}}
+  @media(max-width:640px){.container{padding:0 20px}h1{font-size:38px}h2{font-size:28px}}
+</style>
+</head>
+<body>
+
+<div class="orbs" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand">HASEEB.<span class="sub">Corporate</span></a>
+    <div class="nav-right">
+      <a href="haseeb-small-business.html">Small Business</a>
+      <a href="haseeb-corporate.html" style="color:var(--text-1)">Corporate</a>
+      <a href="#book" class="btn btn-primary">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1 class="reveal">Close in hours.<br><span class="accent">Not weeks.</span></h1>
+    <p class="subhead reveal" style="transition-delay:150ms">AI native accounting that learns your finance team’s patterns. Same team, dramatically less manual work. Audit ready every day, built for Kuwait.</p>
+    <div class="hero-cta reveal" style="transition-delay:280ms">
+      <a href="#book" class="btn btn-primary btn-large">Book a Demo</a>
+    </div>
+    <div class="hero-trust reveal" style="transition-delay:380ms">
+      <span>IFRS aligned</span>
+      <span>Multi entity</span>
+      <span>Audit ready by default</span>
+    </div>
+  </div>
+</section>
+
+<!-- THREE ROLES -->
+<section class="roles-section">
+  <div class="container">
+    <div class="section-intro reveal">
+      <h2>One platform. Three views.</h2>
+      <p>Owner, CFO, and junior accountant each see what their role demands. Segregation of duties by design, not policy.</p>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card" data-role>
+        <span class="role-tag owner">Owner</span>
+        <h3>The owner sees the business.</h3>
+        <div class="role-ar">المالك</div>
+        <div class="role-desc">One clear dashboard. Cash position, key metrics, approvals, and strategic insights, without getting lost in the details.</div>
+        <div class="role-items">
+          <div class="ri">Daily intelligence dashboard with Aminah insights</div>
+          <div class="ri">Read-only by default, strategic visibility without ledger risk</div>
+          <div class="ri">Approves payment vouchers, signs off on month end close</div>
+        </div>
+      </div>
+      <div class="role-card" data-role>
+        <span class="role-tag cfo">CFO / Controller</span>
+        <h3>The CFO drives the close.</h3>
+        <div class="role-ar">المدير المالي</div>
+        <div class="role-desc">Full control of the close. Reconciliations, statements, audit bridge, and orchestration, every workflow the close requires.</div>
+        <div class="role-items">
+          <div class="ri">Multi-bank reconciliation with three tier matching</div>
+          <div class="ri">IFRS statements with version history and Aminah narration</div>
+          <div class="ri">Month end and year end close orchestration with sign off gates</div>
+        </div>
+      </div>
+      <div class="role-card" data-role>
+        <span class="role-tag junior">Senior & Junior</span>
+        <h3>The team works the queue.</h3>
+        <div class="role-ar">المحاسب</div>
+        <div class="role-desc">Role based access so everyone works efficiently, with proper segregation of duties. Every action logged.</div>
+        <div class="role-items">
+          <div class="ri">Role aware sidebars, surfaces only what the role can do</div>
+          <div class="ri">Approval queues with clear preparer and reviewer separation</div>
+          <div class="ri">Bilingual interfaces with Western numeral consistency</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE TIMELINE -->
+<section class="close-section">
+  <div class="container">
+    <div class="section-intro reveal">
+      <h2>Month end close. Hours, not weeks.</h2>
+      <p>Categorization runs continuously. Reconciliation is three tier. Your team only reviews exceptions. The month end close becomes a quick sign off instead of a multi week project.</p>
+    </div>
+    <div class="close-frame reveal" style="transition-delay:100ms">
+      <div class="close-comparison">
+        <div class="close-col before">
+          <div class="label">Before Haseeb</div>
+          <div class="time" data-counter-from="15">15</div>
+          <div class="unit">Days</div>
+        </div>
+        <div class="close-arrow">→</div>
+        <div class="close-col after">
+          <div class="label">With Haseeb</div>
+          <div class="time" data-counter-to="4">4</div>
+          <div class="unit">Hours</div>
+        </div>
+      </div>
+      <div class="close-steps" id="closeSteps">
+        <div class="close-step" data-step>
+          <div class="step-icon done">✓</div>
+          <div class="step-name">Categorization</div>
+          <div class="step-time">Continuous</div>
+          <div class="step-how">Aminah auto-categorizes</div>
+        </div>
+        <div class="close-step" data-step>
+          <div class="step-icon done">✓</div>
+          <div class="step-name">Reconciliation</div>
+          <div class="step-time">~30 min</div>
+          <div class="step-how">3-tier matching engine</div>
+        </div>
+        <div class="close-step" data-step>
+          <div class="step-icon done">✓</div>
+          <div class="step-name">Review & adjust</div>
+          <div class="step-time">~2 hrs</div>
+          <div class="step-how">Exceptions only</div>
+        </div>
+        <div class="close-step" data-step>
+          <div class="step-icon done">✓</div>
+          <div class="step-name">Sign-off & lock</div>
+          <div class="step-time">~30 min</div>
+          <div class="step-how">Owner approves, period locks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT BRIDGE -->
+<section class="audit-section">
+  <div class="container">
+    <div class="audit-frame">
+      <div class="audit-text reveal">
+        <h2>Audit ready<br>by default.</h2>
+        <p>Continuous automated checks run 24/7. SHA256 audit chain for complete integrity. Fully prepared for CMA’s XBRL filing requirement in 2027. Your auditor sees clean, decisioned data, not chaos.</p>
+        <div class="highlight">
+          <strong>XBRL filing becomes mandatory</strong> for all Kuwaiti businesses in 2027. Audit Bridge is included with every Haseeb Corporate plan.
+        </div>
+      </div>
+      <div class="audit-checks" id="auditChecks">
+        <div class="acheck pass" data-acheck><span class="icon">✓</span><span class="name">Trial balance integrity</span><span class="status">Pass</span></div>
+        <div class="acheck pass" data-acheck><span class="icon">✓</span><span class="name">Period lock enforcement</span><span class="status">Pass</span></div>
+        <div class="acheck pass" data-acheck><span class="icon">✓</span><span class="name">Bank reconciliation coverage</span><span class="status">Pass</span></div>
+        <div class="acheck pass" data-acheck><span class="icon">✓</span><span class="name">FX revaluation consistency</span><span class="status">Pass</span></div>
+        <div class="acheck pass" data-acheck><span class="icon">✓</span><span class="name">Payroll → ledger reconciliation</span><span class="status">Pass</span></div>
+        <div class="acheck pass" data-acheck><span class="icon">✓</span><span class="name">PIFSS / EOSI accrual check</span><span class="status">Pass</span></div>
+        <div class="acheck warn" data-acheck><span class="icon">!</span><span class="name">Manual JE · review pending</span><span class="status">1 open</span></div>
+        <div class="audit-counter">
+          <span class="num"><span data-audit-num>0</span> / 15</span>
+          <span class="lbl">checks passing · 1 awaiting review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="container">
+    <div class="trust-row">
+      <span>IFRS aligned</span>
+      <span>SHA256 audit chain</span>
+      <span>XBRL / iXBRL included</span>
+      <span>Multi currency & FX</span>
+      <span>Bilingual EN / AR</span>
+      <span>Built in Kuwait</span>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="book">
+  <div class="container reveal">
+    <h2>See Haseeb with your own data.</h2>
+    <p>30 minutes. Your real numbers. Your team’s workflows. Your Kuwaiti month end close. We’ll walk you through it live.</p>
+    <div class="final-cta">
+      <a href="mailto:hello@haseeb.com?subject=Haseeb%20Corporate%20Demo" class="btn btn-primary btn-large">Book a Demo</a>
+    </div>
+    <span class="email">or email <a href="mailto:hello@haseeb.com">hello@haseeb.com</a></span>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div><a href="index.html" class="brand" style="font-size:13.5px">HASEEB.</a></div>
+    <div>Aljasem Financial Technology · Kuwait</div>
+    <div><a href="#">Privacy</a> · <a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<script>
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Sticky nav
+(function(){
+  var nav=document.getElementById('nav');
+  if(!nav) return;
+  function c(){nav.classList.toggle('scrolled',window.scrollY>50)}
+  c();window.addEventListener('scroll',c,{passive:true});
+})();
+
+// Reveal on scroll
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visible')});return}
+  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:0.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+if(!reducedMotion){
+  // Role cards stagger
+  (function(){
+    var cards=document.querySelectorAll('[data-role]');
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:0.15});
+    cards.forEach(function(c,i){c.style.transitionDelay=(i*140)+'ms';io.observe(c)});
+  })();
+
+  // Close steps stagger
+  (function(){
+    var steps=document.querySelectorAll('[data-step]');
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){
+      // Stagger all steps
+      steps.forEach(function(s,i){
+        setTimeout(function(){s.classList.add('visible')},i*250);
+      });
+      io.unobserve(e.target);
+    }})},{threshold:0.2});
+    if(steps.length) io.observe(steps[0].parentElement);
+  })();
+
+  // Close counter animation: 15 counts down to show contrast
+  (function(){
+    var fromEl=document.querySelector('[data-counter-from]');
+    var toEl=document.querySelector('[data-counter-to]');
+    if(!fromEl||!toEl) return;
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){
+      // Animate "15 days" counting
+      var n=0;
+      var iv=setInterval(function(){n++;fromEl.textContent=n;if(n>=15)clearInterval(iv)},60);
+      // Animate "4 hours" counting
+      setTimeout(function(){
+        var m=0;
+        var iv2=setInterval(function(){m++;toEl.textContent=m;if(m>=4)clearInterval(iv2)},150);
+      },400);
+      io.unobserve(e.target);
+    }})},{threshold:0.3});
+    io.observe(fromEl.closest('.close-frame'));
+  })();
+
+  // Audit checks stagger + counter
+  (function(){
+    var checks=document.querySelectorAll('[data-acheck]');
+    var counter=document.querySelector('[data-audit-num]');
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){
+      checks.forEach(function(c,i){
+        setTimeout(function(){c.classList.add('visible')},i*160);
+      });
+      // Count up
+      if(counter){
+        setTimeout(function(){
+          var n=0;
+          var iv=setInterval(function(){n++;counter.textContent=n;if(n>=14)clearInterval(iv)},80);
+        },checks.length*160);
+      }
+      io.unobserve(e.target);
+    }})},{threshold:0.15});
+    if(checks.length) io.observe(checks[0].parentElement);
+  })();
+}
+</script>
+</body>
+</html>
